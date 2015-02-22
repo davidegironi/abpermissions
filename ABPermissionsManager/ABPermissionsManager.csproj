@@ -1,0 +1,229 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{66689131-F3C5-4108-A495-82C6F6E6A816}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>AB.Permissions.Manager</RootNamespace>
+    <AssemblyName>ABPermissionsManager</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>ico_psm.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="ABDataConcurrencyHelper">
+      <HintPath>..\packages\Ext\ABUIGHF\ABDataConcurrencyHelper.dll</HintPath>
+    </Reference>
+    <Reference Include="ABDataLoggedModel">
+      <HintPath>..\packages\Ext\ABUIGHF\ABDataLoggedModel.dll</HintPath>
+    </Reference>
+    <Reference Include="ABDataModel">
+      <HintPath>..\packages\Ext\ABUIGHF\ABDataModel.dll</HintPath>
+    </Reference>
+    <Reference Include="ABLicense">
+      <HintPath>..\packages\Ext\ABUIGHF\ABLicense.dll</HintPath>
+    </Reference>
+    <Reference Include="ABLoggerEvents">
+      <HintPath>..\packages\Ext\ABUIGHF\ABLoggerEvents.dll</HintPath>
+    </Reference>
+    <Reference Include="ABLoggerSQL">
+      <HintPath>..\packages\Ext\ABUIGHF\ABLoggerSQL.dll</HintPath>
+    </Reference>
+    <Reference Include="ABLoggerSQLEntity">
+      <HintPath>..\packages\Ext\ABUIGHF\ABLoggerSQLEntity.dll</HintPath>
+    </Reference>
+    <Reference Include="ABSettingsClient">
+      <HintPath>..\packages\Ext\ABUIGHF\ABSettingsClient.dll</HintPath>
+    </Reference>
+    <Reference Include="ABUIGHF">
+      <HintPath>..\packages\Ext\ABUIGHF\ABUIGHF.dll</HintPath>
+    </Reference>
+    <Reference Include="ABUsersGroupsModel">
+      <HintPath>..\packages\Ext\ABUsersGroupsModel\ABUsersGroupsModel.dll</HintPath>
+    </Reference>
+    <Reference Include="ABUtilsUI, Version=1.0.18018.16, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Ext\ABUtilsUI\ABUtilsUI.dll</HintPath>
+    </Reference>
+    <Reference Include="IABUserLogin">
+      <HintPath>..\packages\Ext\ABUIGHF\IABUserLogin.dll</HintPath>
+    </Reference>
+    <Reference Include="MongoDB.Bson">
+      <HintPath>..\packages\Ext\ABUIGHF\MongoDB.Bson.dll</HintPath>
+    </Reference>
+    <Reference Include="MongoDB.Driver">
+      <HintPath>..\packages\Ext\ABUIGHF\MongoDB.Driver.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Objects\View\VPermissionsmembers.cs" />
+    <Compile Include="Objects\View\VApplications.cs" />
+    <Compile Include="Objects\View\VModules.cs" />
+    <Compile Include="Objects\View\VPermissions.cs" />
+    <Compile Include="FormApplications.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormApplications.Designer.cs">
+      <DependentUpon>FormApplications.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormMain.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormMain.Designer.cs">
+      <DependentUpon>FormMain.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormModules.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormModules.Designer.cs">
+      <DependentUpon>FormModules.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormPermissions.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormPermissions.Designer.cs">
+      <DependentUpon>FormPermissions.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormPermissionsCheck.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormPermissionsCheck.Designer.cs">
+      <DependentUpon>FormPermissionsCheck.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="FormApplications.resx">
+      <DependentUpon>FormApplications.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormMain.resx">
+      <DependentUpon>FormMain.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormModules.resx">
+      <DependentUpon>FormModules.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormPermissions.resx">
+      <DependentUpon>FormPermissions.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormPermissionsCheck.resx">
+      <DependentUpon>FormPermissionsCheck.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <None Include="ABPermissionsImportBuilder.bat">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="ABPermissionsImportBuilder.config.bat">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="ABPermissionsImporter.bat">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="ABPermissionsImporter.config.bat">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="App.Config" />
+    <None Include="Properties\DataSources\AB.Permissions.Manager.Objects.View.VApplications.datasource" />
+    <None Include="Properties\DataSources\AB.Permissions.Manager.Objects.View.VModules.datasource" />
+    <None Include="Properties\DataSources\AB.Permissions.Manager.Objects.View.VPermissions.datasource" />
+    <None Include="Properties\DataSources\AB.Permissions.Manager.Objects.View.VPermissionsMembers.datasource" />
+    <None Include="Properties\DataSources\AB.Permissions.Model.Entity.ugp_applications.datasource" />
+    <None Include="Properties\DataSources\AB.Permissions.Model.Entity.ugp_modules.datasource" />
+    <None Include="Properties\DataSources\AB.Permissions.Model.Entity.ugp_permissions.datasource" />
+    <None Include="Properties\DataSources\AB.Permissions.Model.Entity.ugp_permissionsmembers.datasource" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="..\packages\Ext\ABUserLoginLDAP\ABUserLoginLDAP.dll">
+      <Link>ABUserLoginLDAP.dll</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\packages\Ext\ABUserLoginPass\ABUserLoginPass.dll">
+      <Link>ABUserLoginPass.dll</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="ico_psm.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ABPermissionsClient\ABPermissionsClient.csproj">
+      <Project>{87418a49-8fd4-4a77-af84-3e5d41153a26}</Project>
+      <Name>ABPermissionsClient</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\ABPermissionsModel\ABPermissionsModel.csproj">
+      <Project>{e46694c9-07d9-42b1-9411-dc5ad22876f0}</Project>
+      <Name>ABPermissionsModel</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\ABPermissionsUI\ABPermissionsUI.csproj">
+      <Project>{01ff33f8-39ac-446a-9b0e-3fae42b4e263}</Project>
+      <Name>ABPermissionsUI</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <PostBuildEvent>for /F "tokens=1* delims=" %25%25f in ('type "$(ProjectDir)..\..\ABUserLoginPack\ABUserLoginPack\$(OutDir)\ABUserLogin.txt"') do xcopy "$(ProjectDir)..\..\ABUserLoginPack\ABUserLoginPack\$(OutDir)%25%25f" "$(TargetDir)" /i /y</PostBuildEvent>
+  </PropertyGroup>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

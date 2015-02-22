@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+	<Applications>
+		<Application>
+			<Name>Test_App3</Name>
+			<Modules>
+				<Module>
+					<Name>Test_A3Module1</Name>
+					<Settings>
+						<Setting>
+							<Name>Test_A3M1Perm1</Name>
+							<Description>test description</Description>
+						</Setting>
+						<Setting>
+							<Name>Test_A3M1Perm2</Name>
+							<Description>test description</Description>
+						</Setting>
+						<Setting>
+							<Name>Test_A3M1Perm3</Name>
+							<Description>test description</Description>
+						</Setting>
+					</Settings>
+				</Module>
+				<Module>
+					<Name>Test_A3Module2</Name>
+					<Settings>
+						<Setting>
+							<Name>Test_A3M2Perm1</Name>
+							<Description>test description</Description>
+						</Setting>
+						<Setting>
+							<Name>Test_A3M2Perm2</Name>
+							<Description>test description</Description>
+						</Setting>
+						<Setting>
+							<Name>Test_A3M2Perm3</Name>
+							<Description>test description</Description>
+						</Setting>
+					</Settings>
+				</Module>
+				<Module>
+					<Name>Test_A3Module3</Name>
+					<Settings>
+						<Setting>
+							<Name>Test_A3M3Perm1</Name>
+							<Description>test description</Description>
+						</Setting>
+					</Settings>
+				</Module>
+			</Modules>
+		</Application>
+		<Application>
+			<Name>Test_App4</Name>
+			<Modules>
+				<Module>
+					<Name>Test_A4Module1</Name>
+					<Settings>
+						<Setting>
+							<Name>Test_A4M1Perm1</Name>
+							<Description>test description</Description>
+						</Setting>
+					</Settings>
+				</Module>
+			</Modules>
+		</Application>
+	</Applications>
+</root>

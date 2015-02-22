@@ -1,0 +1,267 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="permissionsModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="ugp_applications">
+          <Key>
+            <PropertyRef Name="applications_id" />
+          </Key>
+          <Property Name="applications_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="applications_name" Type="varchar" MaxLength="128" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ugp_modules">
+          <Key>
+            <PropertyRef Name="modules_id" />
+          </Key>
+          <Property Name="modules_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="applications_id" Type="int" Nullable="false" />
+          <Property Name="modules_name" Type="varchar" MaxLength="128" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ugp_permissions">
+          <Key>
+            <PropertyRef Name="permissions_id" />
+          </Key>
+          <Property Name="permissions_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="modules_id" Type="int" Nullable="false" />
+          <Property Name="permissions_name" Type="varchar" MaxLength="128" Nullable="false" />
+          <Property Name="permissions_description" Type="text" />
+        </EntityType>
+        <EntityType Name="ugp_permissionsmembers">
+          <Key>
+            <PropertyRef Name="permissionsmembers_id" />
+          </Key>
+          <Property Name="permissionsmembers_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="permissions_id" Type="int" Nullable="false" />
+          <Property Name="users_id" Type="int" />
+          <Property Name="groups_id" Type="int" />
+          <Property Name="permissionsmembers_allowdeny" Type="tinyint" Nullable="false" />
+          <Property Name="permissionsmembers_notes" Type="text" />
+          <Property Name="permissionsmembers_logusername" Type="varchar" MaxLength="256" />
+        </EntityType>
+        <Association Name="FK_ugp_modules_ugp_applications">
+          <End Role="ugp_applications" Type="Self.ugp_applications" Multiplicity="1" />
+          <End Role="ugp_modules" Type="Self.ugp_modules" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ugp_applications">
+              <PropertyRef Name="applications_id" />
+            </Principal>
+            <Dependent Role="ugp_modules">
+              <PropertyRef Name="applications_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ugp_permissions_ugp_modules">
+          <End Role="ugp_modules" Type="Self.ugp_modules" Multiplicity="1" />
+          <End Role="ugp_permissions" Type="Self.ugp_permissions" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ugp_modules">
+              <PropertyRef Name="modules_id" />
+            </Principal>
+            <Dependent Role="ugp_permissions">
+              <PropertyRef Name="modules_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ugp_permissionsmembers_ugp_permissions">
+          <End Role="ugp_permissions" Type="Self.ugp_permissions" Multiplicity="1" />
+          <End Role="ugp_permissionsmembers" Type="Self.ugp_permissionsmembers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ugp_permissions">
+              <PropertyRef Name="permissions_id" />
+            </Principal>
+            <Dependent Role="ugp_permissionsmembers">
+              <PropertyRef Name="permissions_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="permissionsModelStoreContainer">
+          <EntitySet Name="ugp_applications" EntityType="Self.ugp_applications" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ugp_modules" EntityType="Self.ugp_modules" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ugp_permissions" EntityType="Self.ugp_permissions" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ugp_permissionsmembers" EntityType="Self.ugp_permissionsmembers" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_ugp_modules_ugp_applications" Association="Self.FK_ugp_modules_ugp_applications">
+            <End Role="ugp_applications" EntitySet="ugp_applications" />
+            <End Role="ugp_modules" EntitySet="ugp_modules" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ugp_permissions_ugp_modules" Association="Self.FK_ugp_permissions_ugp_modules">
+            <End Role="ugp_modules" EntitySet="ugp_modules" />
+            <End Role="ugp_permissions" EntitySet="ugp_permissions" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ugp_permissionsmembers_ugp_permissions" Association="Self.FK_ugp_permissionsmembers_ugp_permissions">
+            <End Role="ugp_permissions" EntitySet="ugp_permissions" />
+            <End Role="ugp_permissionsmembers" EntitySet="ugp_permissionsmembers" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="permissionsModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="ugp_applications">
+          <Key>
+            <PropertyRef Name="applications_id" />
+          </Key>
+          <Property Name="applications_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="applications_name" Type="String" MaxLength="128" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="ugp_modules" Relationship="Self.FK_ugp_modules_ugp_applications" FromRole="ugp_applications" ToRole="ugp_modules" />
+        </EntityType>
+        <EntityType Name="ugp_modules">
+          <Key>
+            <PropertyRef Name="modules_id" />
+          </Key>
+          <Property Name="modules_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="applications_id" Type="Int32" Nullable="false" />
+          <Property Name="modules_name" Type="String" MaxLength="128" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="ugp_applications" Relationship="Self.FK_ugp_modules_ugp_applications" FromRole="ugp_modules" ToRole="ugp_applications" />
+          <NavigationProperty Name="ugp_permissions" Relationship="Self.FK_ugp_permissions_ugp_modules" FromRole="ugp_modules" ToRole="ugp_permissions" />
+        </EntityType>
+        <EntityType Name="ugp_permissions">
+          <Key>
+            <PropertyRef Name="permissions_id" />
+          </Key>
+          <Property Name="permissions_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="modules_id" Type="Int32" Nullable="false" />
+          <Property Name="permissions_name" Type="String" MaxLength="128" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="permissions_description" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="ugp_modules" Relationship="Self.FK_ugp_permissions_ugp_modules" FromRole="ugp_permissions" ToRole="ugp_modules" />
+          <NavigationProperty Name="ugp_permissionsmembers" Relationship="Self.FK_ugp_permissionsmembers_ugp_permissions" FromRole="ugp_permissions" ToRole="ugp_permissionsmembers" />
+        </EntityType>
+        <EntityType Name="ugp_permissionsmembers">
+          <Key>
+            <PropertyRef Name="permissionsmembers_id" />
+          </Key>
+          <Property Name="permissionsmembers_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="permissions_id" Type="Int32" Nullable="false" />
+          <Property Name="users_id" Type="Int32" />
+          <Property Name="groups_id" Type="Int32" />
+          <Property Name="permissionsmembers_allowdeny" Type="Byte" Nullable="false" />
+          <Property Name="permissionsmembers_notes" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="ugp_permissions" Relationship="Self.FK_ugp_permissionsmembers_ugp_permissions" FromRole="ugp_permissionsmembers" ToRole="ugp_permissions" />
+          <Property Name="permissionsmembers_logusername" Type="String" MaxLength="256" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <Association Name="FK_ugp_modules_ugp_applications">
+          <End Role="ugp_applications" Type="Self.ugp_applications" Multiplicity="1" />
+          <End Role="ugp_modules" Type="Self.ugp_modules" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ugp_applications">
+              <PropertyRef Name="applications_id" />
+            </Principal>
+            <Dependent Role="ugp_modules">
+              <PropertyRef Name="applications_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ugp_permissions_ugp_modules">
+          <End Role="ugp_modules" Type="Self.ugp_modules" Multiplicity="1" />
+          <End Role="ugp_permissions" Type="Self.ugp_permissions" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ugp_modules">
+              <PropertyRef Name="modules_id" />
+            </Principal>
+            <Dependent Role="ugp_permissions">
+              <PropertyRef Name="modules_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ugp_permissionsmembers_ugp_permissions">
+          <End Role="ugp_permissions" Type="Self.ugp_permissions" Multiplicity="1" />
+          <End Role="ugp_permissionsmembers" Type="Self.ugp_permissionsmembers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ugp_permissions">
+              <PropertyRef Name="permissions_id" />
+            </Principal>
+            <Dependent Role="ugp_permissionsmembers">
+              <PropertyRef Name="permissions_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="permissionsEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="ugp_applications" EntityType="Self.ugp_applications" />
+          <EntitySet Name="ugp_modules" EntityType="Self.ugp_modules" />
+          <EntitySet Name="ugp_permissions" EntityType="Self.ugp_permissions" />
+          <EntitySet Name="ugp_permissionsmembers" EntityType="Self.ugp_permissionsmembers" />
+          <AssociationSet Name="FK_ugp_modules_ugp_applications" Association="Self.FK_ugp_modules_ugp_applications">
+            <End Role="ugp_applications" EntitySet="ugp_applications" />
+            <End Role="ugp_modules" EntitySet="ugp_modules" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ugp_permissions_ugp_modules" Association="Self.FK_ugp_permissions_ugp_modules">
+            <End Role="ugp_modules" EntitySet="ugp_modules" />
+            <End Role="ugp_permissions" EntitySet="ugp_permissions" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ugp_permissionsmembers_ugp_permissions" Association="Self.FK_ugp_permissionsmembers_ugp_permissions">
+            <End Role="ugp_permissions" EntitySet="ugp_permissions" />
+            <End Role="ugp_permissionsmembers" EntitySet="ugp_permissionsmembers" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="permissionsModelStoreContainer" CdmEntityContainer="permissionsEntities">
+          <EntitySetMapping Name="ugp_applications">
+            <EntityTypeMapping TypeName="permissionsModel.ugp_applications">
+              <MappingFragment StoreEntitySet="ugp_applications">
+                <ScalarProperty Name="applications_id" ColumnName="applications_id" />
+                <ScalarProperty Name="applications_name" ColumnName="applications_name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ugp_modules">
+            <EntityTypeMapping TypeName="permissionsModel.ugp_modules">
+              <MappingFragment StoreEntitySet="ugp_modules">
+                <ScalarProperty Name="modules_id" ColumnName="modules_id" />
+                <ScalarProperty Name="applications_id" ColumnName="applications_id" />
+                <ScalarProperty Name="modules_name" ColumnName="modules_name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ugp_permissions">
+            <EntityTypeMapping TypeName="permissionsModel.ugp_permissions">
+              <MappingFragment StoreEntitySet="ugp_permissions">
+                <ScalarProperty Name="permissions_id" ColumnName="permissions_id" />
+                <ScalarProperty Name="modules_id" ColumnName="modules_id" />
+                <ScalarProperty Name="permissions_name" ColumnName="permissions_name" />
+                <ScalarProperty Name="permissions_description" ColumnName="permissions_description" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ugp_permissionsmembers">
+            <EntityTypeMapping TypeName="permissionsModel.ugp_permissionsmembers">
+              <MappingFragment StoreEntitySet="ugp_permissionsmembers">
+                <ScalarProperty Name="permissionsmembers_logusername" ColumnName="permissionsmembers_logusername" />
+                <ScalarProperty Name="permissionsmembers_id" ColumnName="permissionsmembers_id" />
+                <ScalarProperty Name="permissions_id" ColumnName="permissions_id" />
+                <ScalarProperty Name="users_id" ColumnName="users_id" />
+                <ScalarProperty Name="groups_id" ColumnName="groups_id" />
+                <ScalarProperty Name="permissionsmembers_allowdeny" ColumnName="permissionsmembers_allowdeny" />
+                <ScalarProperty Name="permissionsmembers_notes" ColumnName="permissionsmembers_notes" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
