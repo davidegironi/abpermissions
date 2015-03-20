@@ -136,13 +136,14 @@ namespace AB.Permissions.Model
 
 
         /// <summary>
-        /// Check if Permissions can be removed
+        /// Check if Permission can be removed
         /// </summary>
         /// <param name="checkForeingKeys"></param>
+        /// <param name="excludedForeingKeys"></param>
         /// <param name="errors"></param>
         /// <param name="items"></param>
         /// <returns></returns>
-        public override bool CanRemove(bool checkForeingKeys, ref string[] errors, params ugp_permissions[] items)
+        public override bool CanRemove(bool checkForeingKeys, string[] excludedForeingKeys, ref string[] errors, params ugp_permissions[] items)
         {
             errors = new string[] { };
 
@@ -150,7 +151,7 @@ namespace AB.Permissions.Model
             bool ret = base.CanRemove(false, ref errors, items);
             if (!ret)
                 return ret;
-            
+
             return ret;
         }
 
