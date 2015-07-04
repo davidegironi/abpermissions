@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using System.Data;
 using System.Linq;
 using System.Windows.Forms;
 using AB.Utils.UI.Helpers;
@@ -15,7 +14,6 @@ using AB.Permissions.Model.Entity;
 using AB.Permissions.Model;
 using AB.Permissions.Manager.Objects.View;
 using AB.UI.GHF;
-using System.IO;
 using AB.Data.Model.Helpers;
 
 namespace AB.Permissions.Manager
@@ -32,7 +30,7 @@ namespace AB.Permissions.Manager
 
             Initialize(Program.uighfApplication);
 
-            if (!File.Exists(AppDomain.CurrentDomain.SetupInformation.ConfigurationFile))
+            if (System.Reflection.Assembly.GetEntryAssembly().GetType("AB.StopLoading.ABStopLoading") != null)
                 return;
         }
 

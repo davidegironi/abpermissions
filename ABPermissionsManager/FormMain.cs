@@ -6,7 +6,6 @@
 #endregion
 
 using System;
-using System.IO;
 using AB.UI.GHF;
 
 namespace AB.Permissions.Manager
@@ -19,7 +18,7 @@ namespace AB.Permissions.Manager
 
             Initialize(Program.uighfApplication);
 
-            if (!File.Exists(AppDomain.CurrentDomain.SetupInformation.ConfigurationFile))
+            if (System.Reflection.Assembly.GetEntryAssembly().GetType("AB.StopLoading.ABStopLoading") != null)
                 return;
         }
 

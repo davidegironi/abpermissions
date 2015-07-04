@@ -7,7 +7,6 @@
 
 using System;
 using System.Configuration;
-using System.IO;
 using AB.UI.GHF;
 using AB.UsersGroups.Model;
 using AB.UsersGroups.Model.Entity;
@@ -26,7 +25,7 @@ namespace AB.Permissions.Manager
 
             Initialize(Program.uighfApplication);
 
-            if (!File.Exists(AppDomain.CurrentDomain.SetupInformation.ConfigurationFile))
+            if (System.Reflection.Assembly.GetEntryAssembly().GetType("AB.StopLoading.ABStopLoading") != null)
                 return;
 
             _permissionsConnectionString = ConfigurationManager.AppSettings["permissionsConnectionString"];

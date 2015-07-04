@@ -12,6 +12,7 @@ namespace AB.Permissions.Importer
 {
     class Program
     {
+        [STAThreadAttribute()]
         static void Main(string[] args)
         {
             bool showhelp = false;
