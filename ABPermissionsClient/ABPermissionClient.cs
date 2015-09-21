@@ -566,6 +566,9 @@ groups_id IS NOT NULL";
         {
             string ret = null;
 
+            if (!OpenSQLConnection(sqlConnection))
+                return ret;
+
             try
             {
                 SqlCommand sql_cm1 = null;
