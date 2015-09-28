@@ -10,7 +10,6 @@ using System.Collections.Generic;
 using System.Data;
 using System.Linq;
 using System.Windows.Forms;
-using AB.Utils.UI.Helpers;
 using AB.Permissions.Model.Entity;
 using AB.Permissions.Model;
 using AB.UsersGroups.Model.Entity;
@@ -134,34 +133,27 @@ namespace AB.Permissions.Manager
 
         private void FormPermissions_Load(object sender, EventArgs e)
         {
-            //load applications combobox
-            comboBox_search_applications_id.Items.Clear();
-            foreach (ugp_applications a in permissionsmodel.Applications.List().OrderBy(r => r.applications_name))
-            {
-                comboBox_search_applications_id.Items.Add(new ABComboBoxItem(a.applications_id.ToString(), a.applications_name));
-            }
-            comboBox_search_applications_id.SelectedIndex = -1;
-            comboBox_search_applications_id_SelectedIndexChanged(sender, e);
+            IsBindingSourceLoading = true;
 
+            //load applications combobox
+            comboBox_search_applications_id.DataSource = permissionsmodel.Applications.List().Select(r => new { name = r.applications_name, r.applications_id }).OrderBy(r => r.name).ToArray();
+            comboBox_search_applications_id.DisplayMember = "name";
+            comboBox_search_applications_id.ValueMember = "applications_id";
+            comboBox_search_applications_id.SelectedIndex = -1;
+            
             //load members users combobox
-            comboBox_tabMembers_users.Items.Clear();
-            foreach (ugp_users a in usersgroupsmodel.Users.List().OrderBy(r => r.users_username))
-            {
-                comboBox_tabMembers_users.Items.Add(new ABComboBoxItem(a.users_id.ToString(), a.users_username + " - " + a.users_displayname + " (" + a.users_id.ToString() + ")"));
-            }
+            comboBox_tabMembers_users.DataSource = usersgroupsmodel.Users.List().Select(r => new { name = r.users_username + " - " + r.users_displayname + " (" + r.users_id.ToString() + ")", r.users_id }).OrderBy(r => r.name).ToArray();
+            comboBox_tabMembers_users.DisplayMember = "name";
+            comboBox_tabMembers_users.ValueMember = "users_id";
             comboBox_tabMembers_users.SelectedIndex = -1;
-            comboBox_tabMembers_users.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend;
-            comboBox_tabMembers_users.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems;
 
             //load members groups combobox
-            comboBox_tabMembers_groups.Items.Clear();
-            foreach (ugp_groups a in usersgroupsmodel.Groups.List().OrderBy(r => r.groups_name))
-            {
-                comboBox_tabMembers_groups.Items.Add(new ABComboBoxItem(a.groups_id.ToString(), a.groups_name + " (" + a.groups_id.ToString() + ")"));
-            }
+            comboBox_tabMembers_groups.DataSource = usersgroupsmodel.Groups.List().Select(r => new { name = r.groups_name + " (" + r.groups_id.ToString() + ")", r.groups_id }).OrderBy(r => r.name).ToArray();
+            comboBox_tabMembers_groups.DisplayMember = "name";
+            comboBox_tabMembers_groups.ValueMember = "groups_id";
             comboBox_tabMembers_groups.SelectedIndex = -1;
-            comboBox_tabMembers_groups.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend;
-            comboBox_tabMembers_groups.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems;
+
+            IsBindingSourceLoading = false;
 
             ReloadView();
         }
@@ -170,7 +162,7 @@ namespace AB.Permissions.Manager
         {
             int modules_id = -1;
             if (comboBox_search_modules_id.SelectedIndex != -1)
-                modules_id = Convert.ToInt32(((ABComboBoxItem)comboBox_search_modules_id.SelectedItem).Id);
+                modules_id = Convert.ToInt32(comboBox_search_modules_id.SelectedValue);
 
             IEnumerable<VPermissions> vPermissions =
                 permissionsmodel.Permissions.List(
@@ -186,26 +178,31 @@ namespace AB.Permissions.Manager
 
         private void comboBox_search_applications_id_SelectedIndexChanged(object sender, EventArgs e)
         {
+            if (IsBindingSourceLoading)
+                return;
+
             int applications_id = -1;
             if (comboBox_search_applications_id.SelectedIndex != -1)
-                applications_id = Convert.ToInt32(((ABComboBoxItem)comboBox_search_applications_id.SelectedItem).Id);
+                applications_id = Convert.ToInt32(comboBox_search_applications_id.SelectedValue);
+
+            IsBindingSourceLoading = true;
 
             //load combobox modules_id
-            comboBox_search_modules_id.Items.Clear();
-            if (applications_id != -1)
-            {
-                foreach (ugp_modules a in permissionsmodel.Modules.List(r => r.applications_id == applications_id).OrderBy(r => r.modules_name))
-                {
-                    comboBox_search_modules_id.Items.Add(new ABComboBoxItem(a.modules_id.ToString(), a.modules_name));
-                }
-            }
+            comboBox_search_modules_id.DataSource = permissionsmodel.Modules.List(r => r.applications_id == applications_id).Select(r => new { name = r.modules_name, r.modules_id }).OrderBy(r => r.name).ToArray();
+            comboBox_search_modules_id.DisplayMember = "name";
+            comboBox_search_modules_id.ValueMember = "modules_id";
             comboBox_search_modules_id.SelectedIndex = -1;
+
+            IsBindingSourceLoading = false;
 
             comboBox_search_modules_id_SelectedIndexChanged(sender, e);
         }
 
         private void comboBox_search_modules_id_SelectedIndexChanged(object sender, EventArgs e)
         {
+            if (IsBindingSourceLoading)
+                return;
+
             ReloadView();
         }
 
@@ -299,7 +296,7 @@ namespace AB.Permissions.Manager
 
                 if (AddClick(tabElement_tabHome))
                 {
-                    ((ugp_permissions)ugp_permissionsBindingSource.Current).modules_id = Convert.ToInt32(((ABComboBoxItem)comboBox_search_modules_id.SelectedItem).Id); ;
+                    ((ugp_permissions)ugp_permissionsBindingSource.Current).modules_id = Convert.ToInt32(comboBox_search_modules_id.SelectedValue);
                 }
             }
         }
@@ -376,12 +373,12 @@ namespace AB.Permissions.Manager
                 if(((ugp_permissionsmembers)ret).groups_id != null)
                 {
                     radioButton_tabMembers_groups.Checked = true;
-                    ABComboBoxItem.SelectItemById(comboBox_tabMembers_groups, ((ugp_permissionsmembers)ret).groups_id);
+                    comboBox_tabMembers_groups.SelectedValue = ((ugp_permissionsmembers)ret).groups_id;
                 }
                 else if(((ugp_permissionsmembers)ret).users_id != null)
                 {
                     radioButton_tabMembers_users.Checked = true;
-                    ABComboBoxItem.SelectItemById(comboBox_tabMembers_users, ((ugp_permissionsmembers)ret).users_id);
+                    comboBox_tabMembers_users.SelectedValue = ((ugp_permissionsmembers)ret).users_id;
                 }
                 if(((ugp_permissionsmembers)ret).permissionsmembers_allowdeny == 1)
                 {
@@ -423,13 +420,13 @@ namespace AB.Permissions.Manager
         {
             if (radioButton_tabMembers_users.Checked && comboBox_tabMembers_users.SelectedIndex != -1)
             {
-                ((ugp_permissionsmembers)item).users_id = Convert.ToInt32(((ABComboBoxItem)comboBox_tabMembers_users.SelectedItem).Id);
+                ((ugp_permissionsmembers)item).users_id = Convert.ToInt32(comboBox_tabMembers_users.SelectedValue);
                 ((ugp_permissionsmembers)item).groups_id = null;
             }
             else if (radioButton_tabMembers_groups.Checked && comboBox_tabMembers_groups.SelectedIndex != -1)
             {
                 ((ugp_permissionsmembers)item).users_id = null;
-                ((ugp_permissionsmembers)item).groups_id = Convert.ToInt32(((ABComboBoxItem)comboBox_tabMembers_groups.SelectedItem).Id);
+                ((ugp_permissionsmembers)item).groups_id = Convert.ToInt32(comboBox_tabMembers_groups.SelectedValue);
             }
             if (radioButton_tabMembers_allow.Checked)
                 ((ugp_permissionsmembers)item).permissionsmembers_allowdeny = 1;

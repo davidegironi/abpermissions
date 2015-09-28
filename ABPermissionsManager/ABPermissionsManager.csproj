@@ -68,10 +68,6 @@
     <Reference Include="ABUsersGroupsModel">
       <HintPath>..\packages\Ext\ABUsersGroupsModel\ABUsersGroupsModel.dll</HintPath>
     </Reference>
-    <Reference Include="ABUtilsUI, Version=1.0.18018.16, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\packages\Ext\ABUtilsUI\ABUtilsUI.dll</HintPath>
-    </Reference>
     <Reference Include="IABUserLogin">
       <HintPath>..\packages\Ext\ABUIGHF\IABUserLogin.dll</HintPath>
     </Reference>

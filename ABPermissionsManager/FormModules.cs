@@ -9,7 +9,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Forms;
-using AB.Utils.UI.Helpers;
 using AB.Permissions.Model.Entity;
 using AB.Permissions.Model;
 using AB.Permissions.Manager.Objects.View;
@@ -95,13 +94,15 @@ namespace AB.Permissions.Manager
 
         private void FormModules_Load(object sender, EventArgs e)
         {
+            IsBindingSourceLoading = true;
+
             //load applications combobox
-            comboBox_search_applications_id.Items.Clear();
-            foreach (ugp_applications a in permissionsmodel.Applications.List().OrderBy(r => r.applications_name))
-            {
-                comboBox_search_applications_id.Items.Add(new ABComboBoxItem(a.applications_id.ToString(), a.applications_name));
-            }
+            comboBox_search_applications_id.DataSource = permissionsmodel.Applications.List().Select(r => new { name = r.applications_name, r.applications_id }).OrderBy(r => r.name).ToArray();
+            comboBox_search_applications_id.DisplayMember = "name";
+            comboBox_search_applications_id.ValueMember = "applications_id";
             comboBox_search_applications_id.SelectedIndex = -1;
+
+            IsBindingSourceLoading = false;
 
             ReloadView();
         }
@@ -110,7 +111,7 @@ namespace AB.Permissions.Manager
         {
             int applications_id = -1;
             if (comboBox_search_applications_id.SelectedIndex != -1)
-                applications_id = Convert.ToInt32(((ABComboBoxItem)comboBox_search_applications_id.SelectedItem).Id);
+                applications_id = Convert.ToInt32(comboBox_search_applications_id.SelectedValue);
 
             IEnumerable<VModules> vModules =
                 permissionsmodel.Modules.List(
@@ -126,6 +127,9 @@ namespace AB.Permissions.Manager
 
         private void comboBox_search_applications_id_SelectedIndexChanged(object sender, EventArgs e)
         {
+            if (IsBindingSourceLoading)
+                return;
+
             ReloadView();
         }
 
@@ -219,7 +223,7 @@ namespace AB.Permissions.Manager
 
                 if (AddClick(tabElement_tabHome))
                 {
-                    ((ugp_modules)ugp_modulesBindingSource.Current).applications_id = Convert.ToInt32(((ABComboBoxItem)comboBox_search_applications_id.SelectedItem).Id);;
+                    ((ugp_modules)ugp_modulesBindingSource.Current).applications_id = Convert.ToInt32(comboBox_search_applications_id.SelectedValue);
                 }
             }
         }
