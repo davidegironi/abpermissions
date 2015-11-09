@@ -53,7 +53,7 @@ namespace AB.Permissions.Model
 
                 if (ret)
                 {
-                    if (List(r => r.applications_name == item.applications_name).Count() > 0)
+                    if (Any(r => r.applications_name == item.applications_name))
                     {
                         ret = false;
                         errors = errors.Concat(new string[] { "Application already inserted." }).ToArray();
@@ -103,7 +103,7 @@ namespace AB.Permissions.Model
 
                 if (ret)
                 {
-                    if (List(r => r.applications_id != item.applications_id && r.applications_name == item.applications_name).Count() > 0)
+                    if (Any(r => r.applications_id != item.applications_id && r.applications_name == item.applications_name))
                     {
                         ret = false;
                         errors = errors.Concat(new string[] { "Application already inserted." }).ToArray();

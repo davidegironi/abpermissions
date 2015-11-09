@@ -5,11 +5,9 @@
 // Please refer to LICENSE file for licensing information.
 #endregion
 
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using AB.Permissions.Model;
+using System;
+using System.Linq;
 
 namespace AB.Data.Model.ExtCall
 {
@@ -55,7 +53,7 @@ namespace AB.Data.Model.ExtCall
                 {
                     int users_id = (int)item.GetType().GetProperty("users_id").GetValue(item, null);
 
-                    if (permissionsmodel.PermissionsMembers.List(r => r.users_id == users_id).Count() > 0)
+                    if (permissionsmodel.PermissionsMembers.Any(r => r.users_id == users_id))
                     {
                         ret = false;
                         errors = errors.Concat(new string[] { "User as PermissionsMembers dependencies." }).ToArray();
@@ -68,7 +66,7 @@ namespace AB.Data.Model.ExtCall
                 {
                     int groups_id = (int)item.GetType().GetProperty("groups_id").GetValue(item, null);
 
-                    if (permissionsmodel.PermissionsMembers.List(r => r.groups_id == groups_id).Count() > 0)
+                    if (permissionsmodel.PermissionsMembers.Any(r => r.groups_id == groups_id))
                     {
                         ret = false;
                         errors = errors.Concat(new string[] { "Group as PermissionsMembers dependencies." }).ToArray();

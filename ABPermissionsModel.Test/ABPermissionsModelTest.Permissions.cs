@@ -127,7 +127,7 @@ namespace AB.Permissions.Model.Test
 
             permissions2.permissions_name = permissions_name;
             Assert.IsFalse(permissionsmodel.Permissions.CanUpdate(permissions2));
-            permissions2 = permissionsmodel.Permissions.List(r => r.permissions_name == permissions_name2).FirstOrDefault();
+            permissions2 = permissionsmodel.Permissions.FirstOrDefault(r => r.permissions_name == permissions_name2);
 
             permissionsmodel.Permissions.Remove(permissions);
             permissionsmodel.Permissions.Remove(permissions2);

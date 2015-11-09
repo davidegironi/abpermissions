@@ -351,8 +351,8 @@ namespace AB.Permissions.Manager
 
             foreach (VPermissionsMembers r in vPermissionsMembers)
             {
-                r.user = (r.users_id != null ? (usersgroupsmodel.Users.List(x => x.users_id == r.users_id).FirstOrDefault() != null ? usersgroupsmodel.Users.List(x => x.users_id == r.users_id).FirstOrDefault().users_username + " (" + r.users_id + ")" : "/") : "/");
-                r.group = (r.groups_id != null ? (usersgroupsmodel.Groups.List(x => x.groups_id == r.groups_id).FirstOrDefault() != null ? usersgroupsmodel.Groups.List(x => x.groups_id == r.groups_id).FirstOrDefault().groups_name + " (" + r.groups_id + ")" : "/") : "/");
+                r.user = (r.users_id != null ? (usersgroupsmodel.Users.FirstOrDefault(x => x.users_id == r.users_id) != null ? usersgroupsmodel.Users.FirstOrDefault(x => x.users_id == r.users_id).users_username + " (" + r.users_id + ")" : "/") : "/");
+                r.group = (r.groups_id != null ? (usersgroupsmodel.Groups.FirstOrDefault(x => x.groups_id == r.groups_id) != null ? usersgroupsmodel.Groups.FirstOrDefault(x => x.groups_id == r.groups_id).groups_name + " (" + r.groups_id + ")" : "/") : "/");
             }
 
             ret = ABDataTableUtils.ToDataTable<VPermissionsMembers>(vPermissionsMembers);

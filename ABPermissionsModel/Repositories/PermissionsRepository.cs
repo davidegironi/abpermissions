@@ -69,7 +69,7 @@ namespace AB.Permissions.Model
 
                 if (ret)
                 {
-                    if (List(r => r.modules_id == item.modules_id && r.permissions_name == item.permissions_name).Count() > 0)
+                    if (Any(r => r.modules_id == item.modules_id && r.permissions_name == item.permissions_name))
                     {
                         ret = false;
                         errors = errors.Concat(new string[] { "Permission already inserted." }).ToArray();
@@ -120,7 +120,7 @@ namespace AB.Permissions.Model
 
                 if (ret)
                 {
-                    if (List(r => r.permissions_id != item.permissions_id && r.modules_id == item.modules_id && r.permissions_name == item.permissions_name).Count() > 0)
+                    if (Any(r => r.permissions_id != item.permissions_id && r.modules_id == item.modules_id && r.permissions_name == item.permissions_name))
                     {
                         ret = false;
                         errors = errors.Concat(new string[] { "Permission already inserted." }).ToArray();

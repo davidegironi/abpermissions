@@ -5,10 +5,9 @@
 // Please refer to LICENSE file for licensing information.
 #endregion
 
-using System.Collections.Generic;
-using System.Linq;
 using AB.Data.Model;
 using AB.Permissions.Model.Entity;
+using System.Linq;
 
 namespace AB.Permissions.Model
 {
@@ -33,7 +32,7 @@ namespace AB.Permissions.Model
 
             foreach (ugp_permissionsmembers item in items)
             {
-                if (List(r => r.permissionsmembers_allowdeny == item.permissionsmembers_allowdeny && r.permissions_id == item.permissions_id && r.groups_id == item.groups_id && r.users_id == item.users_id).Count() > 0)
+                if (Any(r => r.permissionsmembers_allowdeny == item.permissionsmembers_allowdeny && r.permissions_id == item.permissions_id && r.groups_id == item.groups_id && r.users_id == item.users_id))
                 {
                     ret = false;
                     errors = errors.Concat(new string[] { "Permission member already inserted." }).ToArray();

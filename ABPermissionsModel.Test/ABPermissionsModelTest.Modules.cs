@@ -100,7 +100,7 @@ namespace AB.Permissions.Model.Test
 
             modules2.modules_name = modules_name;
             Assert.IsFalse(permissionsmodel.Modules.CanUpdate(modules2));
-            modules2 = permissionsmodel.Modules.List(r => r.modules_name == modules_name2).FirstOrDefault();
+            modules2 = permissionsmodel.Modules.FirstOrDefault(r => r.modules_name == modules_name2);
 
             permissionsmodel.Modules.Remove(modules);
             permissionsmodel.Modules.Remove(modules2);

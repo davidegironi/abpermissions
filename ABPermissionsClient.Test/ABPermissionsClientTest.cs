@@ -1,12 +1,12 @@
-﻿using System.Configuration;
-using System.Linq;
-using NUnit.Framework;
-using System.Collections.Generic;
-using AB.Permissions.Model;
+﻿using AB.Permissions.Model;
+using AB.Permissions.Model.Entity;
 using AB.UsersGroups.Model;
 using AB.UsersGroups.Model.Entity;
-using AB.Permissions.Model.Entity;
+using NUnit.Framework;
 using System;
+using System.Collections.Generic;
+using System.Configuration;
+using System.Linq;
 
 namespace AB.Permissions.Test
 {
@@ -16,7 +16,7 @@ namespace AB.Permissions.Test
         ABPermissionsModel permissionsmodel = new ABPermissionsModel(true);
         ABUsersGroupsModel usersgroupsmodel = new ABUsersGroupsModel(true);
         ABPermissionsClient permissionsclient;
-        
+
         public ABPermissionsClientTest()
         {
             permissionsclient = new ABPermissionsClient(ConfigurationManager.AppSettings["permissionsConnectionString"]);
@@ -25,40 +25,47 @@ namespace AB.Permissions.Test
             try
             {
                 usersgroupsmodel.Groups.Add(new ugp_groups() { groups_name = "Test_Group1" });
-            } catch { }
+            }
+            catch { }
             try
             {
                 usersgroupsmodel.Groups.Add(new ugp_groups() { groups_name = "Test_Group2" });
-            } catch { }
+            }
+            catch { }
             try
             {
                 usersgroupsmodel.Groups.Add(new ugp_groups() { groups_name = "Test_Group3" });
-            } catch { }
+            }
+            catch { }
             try
             {
                 usersgroupsmodel.Groups.Add(new ugp_groups() { groups_name = "Test_Group4" });
-            } catch { }
+            }
+            catch { }
 
             try
             {
                 usersgroupsmodel.Users.Add(new ugp_users() { users_username = "Test_User1", users_displayname = "Test User1" });
-            } catch { }
+            }
+            catch { }
             try
             {
                 usersgroupsmodel.Users.Add(new ugp_users() { users_username = "Test_User2", users_displayname = "Test User2" });
-            } catch { }
+            }
+            catch { }
             try
             {
                 usersgroupsmodel.Users.Add(new ugp_users() { users_username = "Test_User3", users_displayname = "Test User3" });
-            } catch { }
+            }
+            catch { }
 
 
             try
             {
                 usersgroupsmodel.Groups2Groups.Add(new ugp_groups2groups()
                 {
-                    groups_id = usersgroupsmodel.Groups.List(r => r.groups_name == "Test_Group1").FirstOrDefault().groups_id,
-                    groups_id_members = usersgroupsmodel.Groups.List(r => r.groups_name == "Test_Group2").FirstOrDefault().groups_id
+                    groups_id = usersgroupsmodel.Groups.FirstOrDefault(r => r.groups_name == "Test_Group1").groups_id,
+                    groups_id_members = usersgroupsmodel.Groups.FirstOrDefault(r => r.groups_name == "Test_Group2").groups_id
                 });
             }
             catch { }
@@ -66,8 +73,8 @@ namespace AB.Permissions.Test
             {
                 usersgroupsmodel.Groups2Groups.Add(new ugp_groups2groups()
                 {
-                    groups_id = usersgroupsmodel.Groups.List(r => r.groups_name == "Test_Group2").FirstOrDefault().groups_id,
-                    groups_id_members = usersgroupsmodel.Groups.List(r => r.groups_name == "Test_Group3").FirstOrDefault().groups_id
+                    groups_id = usersgroupsmodel.Groups.FirstOrDefault(r => r.groups_name == "Test_Group2").groups_id,
+                    groups_id_members = usersgroupsmodel.Groups.FirstOrDefault(r => r.groups_name == "Test_Group3").groups_id
                 });
             }
             catch { }
@@ -75,8 +82,8 @@ namespace AB.Permissions.Test
             {
                 usersgroupsmodel.Groups2Groups.Add(new ugp_groups2groups()
                 {
-                    groups_id = usersgroupsmodel.Groups.List(r => r.groups_name == "Test_Group2").FirstOrDefault().groups_id,
-                    groups_id_members = usersgroupsmodel.Groups.List(r => r.groups_name == "Test_Group4").FirstOrDefault().groups_id
+                    groups_id = usersgroupsmodel.Groups.FirstOrDefault(r => r.groups_name == "Test_Group2").groups_id,
+                    groups_id_members = usersgroupsmodel.Groups.FirstOrDefault(r => r.groups_name == "Test_Group4").groups_id
                 });
             }
             catch { }
@@ -85,8 +92,8 @@ namespace AB.Permissions.Test
             {
                 usersgroupsmodel.Users2Groups.Add(new ugp_users2groups()
                 {
-                    users_id = usersgroupsmodel.Users.List(r => r.users_username == "Test_User2").FirstOrDefault().users_id,
-                    groups_id = usersgroupsmodel.Groups.List(r => r.groups_name == "Test_Group2").FirstOrDefault().groups_id
+                    users_id = usersgroupsmodel.Users.FirstOrDefault(r => r.users_username == "Test_User2").users_id,
+                    groups_id = usersgroupsmodel.Groups.FirstOrDefault(r => r.groups_name == "Test_Group2").groups_id
                 });
             }
             catch { }
@@ -108,13 +115,13 @@ namespace AB.Permissions.Test
             {
                 applications_name = "Test_App1"
             });
-            applications_id = applications_id = permissionsmodel.Applications.List(r => r.applications_name == "Test_App1").FirstOrDefault().applications_id;
+            applications_id = applications_id = permissionsmodel.Applications.FirstOrDefault(r => r.applications_name == "Test_App1").applications_id;
             permissionsmodel.Modules.Add(new ugp_modules()
             {
                 applications_id = applications_id,
                 modules_name = "Test_A1Module1"
             });
-            modules_id = permissionsmodel.Modules.List(r => r.applications_id == applications_id && r.modules_name == "Test_A1Module1").FirstOrDefault().modules_id;
+            modules_id = permissionsmodel.Modules.FirstOrDefault(r => r.applications_id == applications_id && r.modules_name == "Test_A1Module1").modules_id;
             permissionsmodel.Permissions.Add(new ugp_permissions()
             {
                 modules_id = modules_id,
@@ -135,7 +142,7 @@ namespace AB.Permissions.Test
                 applications_id = applications_id,
                 modules_name = "Test_A1Module2"
             });
-            modules_id = permissionsmodel.Modules.List(r => r.applications_id == applications_id && r.modules_name == "Test_A1Module2").FirstOrDefault().modules_id;
+            modules_id = permissionsmodel.Modules.FirstOrDefault(r => r.applications_id == applications_id && r.modules_name == "Test_A1Module2").modules_id;
             permissionsmodel.Permissions.Add(new ugp_permissions()
             {
                 modules_id = modules_id,
@@ -147,7 +154,7 @@ namespace AB.Permissions.Test
                 permissions_name = "Test_A1M2Perm2"
             });
         }
-   
+
         [Test]
         public void GetApplicationsId1()
         {
@@ -214,8 +221,8 @@ namespace AB.Permissions.Test
         [Test]
         public void CheckPermission1()
         {
-            int permissions_id = permissionsmodel.Permissions.List(r => r.permissions_name == "Test_A1M1Perm1").FirstOrDefault().permissions_id;
-            int users_id1 = usersgroupsmodel.Users.List(r => r.users_username == "Test_User1").FirstOrDefault().users_id;
+            int permissions_id = permissionsmodel.Permissions.FirstOrDefault(r => r.permissions_name == "Test_A1M1Perm1").permissions_id;
+            int users_id1 = usersgroupsmodel.Users.FirstOrDefault(r => r.users_username == "Test_User1").users_id;
 
             permissionsmodel.PermissionsMembers.Remove(permissionsmodel.PermissionsMembers.List(r => r.permissions_id == permissions_id).ToArray());
 
@@ -247,11 +254,11 @@ namespace AB.Permissions.Test
         [Test]
         public void CheckPermission2()
         {
-            int permissions_id = permissionsmodel.Permissions.List(r => r.permissions_name == "Test_A1M1Perm1").FirstOrDefault().permissions_id;
-            int users_id1 = usersgroupsmodel.Users.List(r => r.users_username == "Test_User1").FirstOrDefault().users_id;
-            int users_id2 = usersgroupsmodel.Users.List(r => r.users_username == "Test_User2").FirstOrDefault().users_id;
-            int groups_id3 = usersgroupsmodel.Groups.List(r => r.groups_name == "Test_Group3").FirstOrDefault().groups_id;
-            int groups_id2 = usersgroupsmodel.Groups.List(r => r.groups_name == "Test_Group2").FirstOrDefault().groups_id;
+            int permissions_id = permissionsmodel.Permissions.FirstOrDefault(r => r.permissions_name == "Test_A1M1Perm1").permissions_id;
+            int users_id1 = usersgroupsmodel.Users.FirstOrDefault(r => r.users_username == "Test_User1").users_id;
+            int users_id2 = usersgroupsmodel.Users.FirstOrDefault(r => r.users_username == "Test_User2").users_id;
+            int groups_id3 = usersgroupsmodel.Groups.FirstOrDefault(r => r.groups_name == "Test_Group3").groups_id;
+            int groups_id2 = usersgroupsmodel.Groups.FirstOrDefault(r => r.groups_name == "Test_Group2").groups_id;
 
             permissionsmodel.PermissionsMembers.Remove(permissionsmodel.PermissionsMembers.List(r => r.permissions_id == permissions_id).ToArray());
 
@@ -292,11 +299,11 @@ namespace AB.Permissions.Test
         [Test]
         public void CheckPermission3()
         {
-            int permissions_id = permissionsmodel.Permissions.List(r => r.permissions_name == "Test_A1M1Perm1").FirstOrDefault().permissions_id;
-            int users_id1 = usersgroupsmodel.Users.List(r => r.users_username == "Test_User1").FirstOrDefault().users_id;
-            int users_id2 = usersgroupsmodel.Users.List(r => r.users_username == "Test_User2").FirstOrDefault().users_id;
-            int groups_id3 = usersgroupsmodel.Groups.List(r => r.groups_name == "Test_Group3").FirstOrDefault().groups_id;
-            int groups_id2 = usersgroupsmodel.Groups.List(r => r.groups_name == "Test_Group2").FirstOrDefault().groups_id;
+            int permissions_id = permissionsmodel.Permissions.FirstOrDefault(r => r.permissions_name == "Test_A1M1Perm1").permissions_id;
+            int users_id1 = usersgroupsmodel.Users.FirstOrDefault(r => r.users_username == "Test_User1").users_id;
+            int users_id2 = usersgroupsmodel.Users.FirstOrDefault(r => r.users_username == "Test_User2").users_id;
+            int groups_id3 = usersgroupsmodel.Groups.FirstOrDefault(r => r.groups_name == "Test_Group3").groups_id;
+            int groups_id2 = usersgroupsmodel.Groups.FirstOrDefault(r => r.groups_name == "Test_Group2").groups_id;
 
             permissionsmodel.PermissionsMembers.Remove(permissionsmodel.PermissionsMembers.List(r => r.permissions_id == permissions_id).ToArray());
 
@@ -332,16 +339,16 @@ namespace AB.Permissions.Test
             permissionsmodel.PermissionsMembers.Remove(permissionsmembers3);
         }
 
-         [Test]
+        [Test]
         public void GetUserPermissions1()
         {
-            int modules_id1 = permissionsmodel.Permissions.List(r => r.permissions_name == "Test_A1M1Perm1").FirstOrDefault().modules_id;
-            int permissions_id1 = permissionsmodel.Permissions.List(r => r.permissions_name == "Test_A1M1Perm1").FirstOrDefault().permissions_id;
-            int permissions_id2 = permissionsmodel.Permissions.List(r => r.permissions_name == "Test_A1M1Perm2").FirstOrDefault().permissions_id;
-            int modules_id2 = permissionsmodel.Permissions.List(r => r.permissions_name == "Test_A1M1Perm2").FirstOrDefault().modules_id;
-            int users_id1 = usersgroupsmodel.Users.List(r => r.users_username == "Test_User1").FirstOrDefault().users_id;
-            int groups_id3 = usersgroupsmodel.Groups.List(r => r.groups_name == "Test_Group3").FirstOrDefault().groups_id;
-            int groups_id2 = usersgroupsmodel.Groups.List(r => r.groups_name == "Test_Group2").FirstOrDefault().groups_id;
+            int modules_id1 = permissionsmodel.Permissions.FirstOrDefault(r => r.permissions_name == "Test_A1M1Perm1").modules_id;
+            int permissions_id1 = permissionsmodel.Permissions.FirstOrDefault(r => r.permissions_name == "Test_A1M1Perm1").permissions_id;
+            int permissions_id2 = permissionsmodel.Permissions.FirstOrDefault(r => r.permissions_name == "Test_A1M1Perm2").permissions_id;
+            int modules_id2 = permissionsmodel.Permissions.FirstOrDefault(r => r.permissions_name == "Test_A1M1Perm2").modules_id;
+            int users_id1 = usersgroupsmodel.Users.FirstOrDefault(r => r.users_username == "Test_User1").users_id;
+            int groups_id3 = usersgroupsmodel.Groups.FirstOrDefault(r => r.groups_name == "Test_Group3").groups_id;
+            int groups_id2 = usersgroupsmodel.Groups.FirstOrDefault(r => r.groups_name == "Test_Group2").groups_id;
 
             permissionsmodel.PermissionsMembers.Remove(permissionsmodel.PermissionsMembers.List(r => r.permissions_id == permissions_id1).ToArray());
             permissionsmodel.PermissionsMembers.Remove(permissionsmodel.PermissionsMembers.List(r => r.permissions_id == permissions_id2).ToArray());

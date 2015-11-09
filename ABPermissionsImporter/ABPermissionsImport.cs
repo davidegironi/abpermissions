@@ -5,15 +5,15 @@
 // Please refer to LICENSE file for licensing information.
 #endregion
 
-using System;
-using System.IO;
-using System.Linq;
-using System.Xml.Serialization;
 using AB.Permissions.Importer.Objects;
 using AB.Permissions.Model;
 using AB.Permissions.Model.Entity;
 using AB.UsersGroups.Model;
 using AB.UsersGroups.Model.Entity;
+using System;
+using System.IO;
+using System.Linq;
+using System.Xml.Serialization;
 
 namespace AB.Permissions.Importer
 {
@@ -38,7 +38,7 @@ namespace AB.Permissions.Importer
             {
                 if (!String.IsNullOrEmpty(groupname))
                 {
-                    ugp_groups group = usersgroupsmodel.Groups.List().Where(r => r.groups_name == groupname).FirstOrDefault();
+                    ugp_groups group = usersgroupsmodel.Groups.FirstOrDefault(r => r.groups_name == groupname);
                     if (group != null)
                     {
                         addallowgroupsids = addallowgroupsids.Concat(new int[] { group.groups_id }).ToArray();
@@ -54,13 +54,13 @@ namespace AB.Permissions.Importer
             foreach (PermissionsImportXMLApplications application in permissionsimport.Applications)
             {
                 int applications_id = -1;
-                if (permissionsmodel.Applications.List(r => r.applications_name == application.Name).Count() > 0)
+                if (permissionsmodel.Applications.Any(r => r.applications_name == application.Name))
                 {
-                    applications_id = permissionsmodel.Applications.List(r => r.applications_name == application.Name).FirstOrDefault().applications_id;
+                    applications_id = permissionsmodel.Applications.FirstOrDefault(r => r.applications_name == application.Name).applications_id;
                     messages += "Already inserted: Application \"" + application.Name + "\".\n";
                 }
                 else
-                { 
+                {
                     ugp_applications item = new ugp_applications();
                     item.applications_name = application.Name;
                     if (permissionsmodel.Applications.CanAdd(item))
@@ -88,13 +88,13 @@ namespace AB.Permissions.Importer
                     foreach (PermissionsImportXMLModules module in application.Modules)
                     {
                         int modules_id = -1;
-                        if (permissionsmodel.Modules.List(r => r.modules_name == module.Name && r.applications_id == applications_id).Count() > 0)
+                        if (permissionsmodel.Modules.Any(r => r.modules_name == module.Name && r.applications_id == applications_id))
                         {
-                            modules_id = permissionsmodel.Modules.List(r => r.modules_name == module.Name && r.applications_id == applications_id).FirstOrDefault().modules_id;
+                            modules_id = permissionsmodel.Modules.FirstOrDefault(r => r.modules_name == module.Name && r.applications_id == applications_id).modules_id;
                             messages += "Already inserted: Module \"" + module.Name + "\" for Application \"" + application.Name + "\".\n";
                         }
                         else
-                        { 
+                        {
                             ugp_modules item = new ugp_modules();
                             item.applications_id = applications_id;
                             item.modules_name = module.Name;
@@ -114,7 +114,7 @@ namespace AB.Permissions.Importer
                             else
                             {
                                 messages += "Can not add: Module \"" + module.Name + "\" for Application \"" + application.Name + "\".\n";
-                            }                
+                            }
                         }
                         if (modules_id != -1)
                         {
@@ -122,9 +122,9 @@ namespace AB.Permissions.Importer
                             foreach (PermissionsImportXMLPermissions permission in module.Permissions)
                             {
                                 int permissions_id = -1;
-                                if (permissionsmodel.Permissions.List(r => r.permissions_name == permission.Name && r.modules_id == modules_id).Count() > 0)
+                                if (permissionsmodel.Permissions.Any(r => r.permissions_name == permission.Name && r.modules_id == modules_id))
                                 {
-                                    permissions_id = permissionsmodel.Permissions.List(r => r.permissions_name == permission.Name && r.modules_id == modules_id).FirstOrDefault().permissions_id;
+                                    permissions_id = permissionsmodel.Permissions.FirstOrDefault(r => r.permissions_name == permission.Name && r.modules_id == modules_id).permissions_id;
                                     messages += "Already inserted: Permission \"" + permission.Name + "\" for Module \"" + module.Name + "\" for Application \"" + application.Name + "\".\n";
                                 }
                                 else
@@ -141,7 +141,7 @@ namespace AB.Permissions.Importer
                                             permissions_id = item.permissions_id;
                                             messages += "Added successful: Permission \"" + permission.Name + "\" for Module \"" + module.Name + "\" for Application \"" + application.Name + "\".\n";
 
-                                            if(addallowall)
+                                            if (addallowall)
                                             {
                                                 ugp_permissionsmembers permissionsmember = new ugp_permissionsmembers()
                                                 {
@@ -197,9 +197,9 @@ namespace AB.Permissions.Importer
                                     }
                                 }
                             }
-                            
+
                             if (syncremote)
-                            { 
+                            {
                                 //remove permission not listed
                                 foreach (ugp_permissions p in permissionsmodel.Permissions.List(r => r.modules_id == modules_id).ToList())
                                 {
