@@ -61,8 +61,8 @@ namespace AB.Permissions.Manager
                 PanelActions = panel_tabHome_actions,
                 PanelUpdates = panel_tabHome_updates,
 
-                BindingSourceList = vApplicationsBindingSource,
-                GetDataSourceList = GetDataSource_main,
+                ParentBindingSourceList = vApplicationsBindingSource,
+                GetParentDataSourceList = GetDataSource_main,
 
                 BindingSourceEdit = ugp_applicationsBindingSource,
                 GetDataSourceEdit = GetDataSourceEdit_tabHome,
