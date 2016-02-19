@@ -6,10 +6,10 @@
 #endregion
 
 using System;
-using System.Linq;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
+using System.Linq;
 
 namespace AB.Permissions
 {
@@ -56,7 +56,7 @@ namespace AB.Permissions
         /// Class to collect all permissions
         /// </summary>
         public PermissionsSchema PermissionsCollector { get; private set; }
-        
+
         /// <summary>
         /// Permission Schema
         /// </summary>
@@ -76,7 +76,7 @@ namespace AB.Permissions
                 public string ModuleName { get; private set; }
                 public string PermissionName { get; private set; }
                 public string PermissionDescription { get; private set; }
-                
+
                 public Permission(string applicationName, string moduleName, string permissionName, string permissionDescription)
                 {
                     ApplicationName = applicationName;
@@ -89,14 +89,14 @@ namespace AB.Permissions
                     : this(applicationName, moduleName, permissionName, null)
                 { }
             }
-            
+
             /// <summary>
             /// Add a Permission to PermissionsSchema
             /// </summary>
             /// <param name="permission"></param>
             public void Add(Permission permission)
             {
-                if(permissions.Where(r => r.ApplicationName == permission.ApplicationName && r.ModuleName == permission.ModuleName && r.PermissionName == permission.PermissionName).Count() <= 0)
+                if (permissions.Where(r => r.ApplicationName == permission.ApplicationName && r.ModuleName == permission.ModuleName && r.PermissionName == permission.PermissionName).Count() <= 0)
                     permissions.Add(permission);
             }
 
@@ -109,7 +109,7 @@ namespace AB.Permissions
                 return permissions.ToList();
             }
         }
-    
+
 
         /// <summary>
         /// Build a PermissionsClient
@@ -266,7 +266,7 @@ groups_id IS NOT NULL";
                 foreach (int groups_id in groups_idDenyListp)
                 {
                     List<int> groups_idMembersL = new List<int>();
-                    GetGroupsIdsMembers(sqlConnection, groups_id, ref groups_idMembersL, true);
+                    GetGroupsIdsMembersOf(sqlConnection, groups_id, ref groups_idMembersL, true);
 
                     if (!groups_idDenyList.Contains(groups_id))
                         groups_idDenyList.Add(groups_id);
@@ -279,7 +279,7 @@ groups_id IS NOT NULL";
                 }
                 foreach (int groups_id in groups_idDenyList)
                 {
-                    if (IsUserInGroup(sqlConnection, userId, groups_id, true))
+                    if (IsUserInGroup(sqlConnection, userId, groups_id, false))
                     {
                         ret = false;
 
@@ -371,7 +371,7 @@ groups_id IS NOT NULL";
                 foreach (int groups_id in groups_idAllowListp)
                 {
                     List<int> groups_idMembersL = new List<int>();
-                    GetGroupsIdsMembers(sqlConnection, groups_id, ref groups_idMembersL, true);
+                    GetGroupsIdsMembersOf(sqlConnection, groups_id, ref groups_idMembersL, true);
 
                     if (!groups_idAllowList.Contains(groups_id))
                         groups_idAllowList.Add(groups_id);
@@ -384,7 +384,7 @@ groups_id IS NOT NULL";
                 }
                 foreach (int groups_id in groups_idAllowList)
                 {
-                    if (IsUserInGroup(sqlConnection, userId, groups_id, true))
+                    if (IsUserInGroup(sqlConnection, userId, groups_id, false))
                     {
                         ret = true;
 
@@ -418,7 +418,109 @@ groups_id IS NOT NULL";
 
 
         /// <summary>
-        /// Get all Permissions for the selected User
+        /// Check if Permission is valid for the selected User
+        /// </summary>
+        /// <param name="sqlConnection"></param>
+        /// <param name="userId"></param>
+        /// <param name="moduleId"></param>
+        /// <param name="permission"></param>
+        /// <returns></returns>
+        public static bool CheckPermission(SqlConnection sqlConnection, int userId, int moduleId, string permission)
+        {
+            bool ret = false;
+
+            Nullable<int> permissionId = GetPermissionId(sqlConnection, moduleId, permission);
+            if (permissionId != null)
+                ret = CheckPermission(sqlConnection, userId, (int)permissionId);
+
+            return ret;
+        }
+        public bool CheckPermission(int userId, int moduleId, string permission)
+        {
+            return CheckPermission(this._sqlConnection, userId, moduleId, permission);
+        }
+
+
+        /// <summary>
+        /// Check if Permission is valid for the selected User
+        /// </summary>
+        /// <param name="sqlConnection"></param>
+        /// <param name="userId"></param>
+        /// <param name="applicationId"></param>
+        /// <param name="module"></param>
+        /// <param name="permission"></param>
+        /// <returns></returns>
+        public static bool CheckPermission(SqlConnection sqlConnection, int userId, int applicationId, string module, string permission)
+        {
+            bool ret = false;
+
+            Nullable<int> moduleId = GetModuleId(sqlConnection, applicationId, module);
+            if (moduleId != null)
+            {
+                Nullable<int> permissionId = GetPermissionId(sqlConnection, (int)moduleId, permission);
+                if (permissionId != null)
+                {
+                    ret = CheckPermission(sqlConnection, userId, (int)permissionId);
+                }
+            }
+
+            return ret;
+        }
+        public bool CheckPermission(int userId, int applicationId, string module, string permission)
+        {
+            return CheckPermission(this._sqlConnection, userId, applicationId, module, permission);
+        }
+        public bool CheckPermission(int applicationId, string module, string permission)
+        {
+            return CheckPermission(this._sqlConnection, this._userId, applicationId, module, permission);
+        }
+        public bool CheckPermission(string module, string permission)
+        {
+            return CheckPermission(this._sqlConnection, this._userId, this._applicationId, module, permission);
+        }
+
+
+        /// <summary>
+        /// Check if Permission is valid for the selected User
+        /// </summary>
+        /// <param name="sqlConnection"></param>
+        /// <param name="userId"></param>
+        /// <param name="application"></param>
+        /// <param name="module"></param>
+        /// <param name="permission"></param>
+        /// <returns></returns>
+        public static bool CheckPermission(SqlConnection sqlConnection, int userId, string application, string module, string permission)
+        {
+            bool ret = false;
+
+            Nullable<int> applicationId = GetApplicationId(sqlConnection, application);
+            if (applicationId != null)
+            {
+                Nullable<int> moduleId = GetModuleId(sqlConnection, (int)applicationId, module);
+                if (moduleId != null)
+                {
+                    Nullable<int> permissionId = GetPermissionId(sqlConnection, (int)moduleId, permission);
+                    if (permissionId != null)
+                    {
+                        ret = CheckPermission(sqlConnection, userId, (int)permissionId);
+                    }
+                }
+            }
+
+            return ret;
+        }
+        public bool CheckPermission(int userId, string application, string module, string permission)
+        {
+            return CheckPermission(this._sqlConnection, userId, application, module, permission);
+        }
+        public bool CheckPermission(string application, string module, string permission)
+        {
+            return CheckPermission(this._sqlConnection, this._userId, application, module, permission);
+        }
+
+
+        /// <summary>
+        /// Get all Permissions for the User
         /// </summary>
         /// <param name="sqlConnection"></param>
         /// <param name="userId"></param>
@@ -443,7 +545,7 @@ groups_id IS NOT NULL";
                     {
                         string permissionName = GetPermissionName(sqlConnection, permissionId);
 
-                        if(!ret.Contains(permissionName))
+                        if (!ret.Contains(permissionName))
                             ret.Add(permissionName);
                     }
                 }
@@ -459,6 +561,74 @@ groups_id IS NOT NULL";
         public IList<string> GetUserPermissions(int moduleId)
         {
             return GetUserPermissions(this._sqlConnection, this._userId, moduleId);
+        }
+
+
+        /// <summary>
+        /// Get all Permissions for the User
+        /// </summary>
+        /// <param name="sqlConnection"></param>
+        /// <param name="userId"></param>
+        /// <param name="applicationId"></param>
+        /// <param name="module"></param>
+        /// <returns></returns>
+        public static IList<string> GetUserPermissions(SqlConnection sqlConnection, int userId, int applicationId, string module)
+        {
+            List<string> ret = new List<string>();
+
+            Nullable<int> moduleId = GetModuleId(sqlConnection, applicationId, module);
+            if (moduleId != null)
+            {
+                ret = GetUserPermissions(sqlConnection, userId, (int)moduleId).ToList();
+            }
+
+            return ret;
+        }
+        public IList<string> GetUserPermissions(int userId, int applicationId, string module)
+        {
+            return GetUserPermissions(this._sqlConnection, userId, applicationId, module);
+        }
+        public IList<string> GetUserPermissions(int applicationId, string module)
+        {
+            return GetUserPermissions(this._sqlConnection, this._userId, applicationId, module);
+        }
+        public IList<string> GetUserPermissions(string module)
+        {
+            return GetUserPermissions(this._sqlConnection, this._userId, this._applicationId, module);
+        }
+
+
+        /// <summary>
+        /// Get all Permissions for the User
+        /// </summary>
+        /// <param name="sqlConnection"></param>
+        /// <param name="userId"></param>
+        /// <param name="application"></param>
+        /// <param name="module"></param>
+        /// <returns></returns>
+        public static IList<string> GetUserPermissions(SqlConnection sqlConnection, int userId, string application, string module)
+        {
+            List<string> ret = new List<string>();
+
+            Nullable<int> applicationId = GetApplicationId(sqlConnection, application);
+            if (applicationId != null)
+            {
+                Nullable<int> moduleId = GetModuleId(sqlConnection, (int)applicationId, module);
+                if (moduleId != null)
+                {
+                    ret = GetUserPermissions(sqlConnection, userId, (int)moduleId).ToList();
+                }
+            }
+
+            return ret;
+        }
+        public IList<string> GetUserPermissions(int userId, string application, string module)
+        {
+            return GetUserPermissions(this._sqlConnection, userId, application, module);
+        }
+        public IList<string> GetUserPermissions(string application, string module)
+        {
+            return GetUserPermissions(this._sqlConnection, this._userId, application, module);
         }
 
 
@@ -480,7 +650,7 @@ groups_id IS NOT NULL";
                 SqlCommand sql_cm1 = null;
                 SqlDataReader sql_rd1 = null;
 
-                //get permissions_id
+                //get application name
                 sql_cm1 = new SqlCommand();
                 sql_cm1.Connection = sqlConnection;
                 sql_cm1.CommandType = CommandType.Text;
@@ -527,7 +697,7 @@ groups_id IS NOT NULL";
                 SqlCommand sql_cm1 = null;
                 SqlDataReader sql_rd1 = null;
 
-                //get permissions_id
+                //get module name
                 sql_cm1 = new SqlCommand();
                 sql_cm1.Connection = sqlConnection;
                 sql_cm1.CommandType = CommandType.Text;
@@ -574,7 +744,7 @@ groups_id IS NOT NULL";
                 SqlCommand sql_cm1 = null;
                 SqlDataReader sql_rd1 = null;
 
-                //get permissions_id
+                //get permission name
                 sql_cm1 = new SqlCommand();
                 sql_cm1.Connection = sqlConnection;
                 sql_cm1.CommandType = CommandType.Text;
@@ -622,7 +792,7 @@ groups_id IS NOT NULL";
                 SqlCommand sql_cm1 = null;
                 SqlDataReader sql_rd1 = null;
 
-                //get permissions_id
+                //get application id
                 sql_cm1 = new SqlCommand();
                 sql_cm1.Connection = sqlConnection;
                 sql_cm1.CommandType = CommandType.Text;
@@ -671,7 +841,7 @@ groups_id IS NOT NULL";
                 SqlCommand sql_cm1 = null;
                 SqlDataReader sql_rd1 = null;
 
-                //get permissions_id
+                //get module id
                 sql_cm1 = new SqlCommand();
                 sql_cm1.Connection = sqlConnection;
                 sql_cm1.CommandType = CommandType.Text;
@@ -721,7 +891,7 @@ groups_id IS NOT NULL";
                 SqlCommand sql_cm1 = null;
                 SqlDataReader sql_rd1 = null;
 
-                //get permissions_id
+                //get permission id
                 sql_cm1 = new SqlCommand();
                 sql_cm1.Connection = sqlConnection;
                 sql_cm1.CommandType = CommandType.Text;
@@ -853,6 +1023,133 @@ WHERE
 
 
         /// <summary>
+        /// Get all groups id of a user
+        /// </summary>
+        /// <param name="sqlConnection"></param>
+        /// <param name="userId"></param>
+        /// <returns></returns>
+        public static IList<int> GetUserGroupsId(SqlConnection sqlConnection, int userId)
+        {
+            List<int> ret = new List<int>();
+
+            if (!OpenSQLConnection(sqlConnection))
+                return ret;
+
+            try
+            {
+                //add current groups
+                List<int> groupsId = new List<int>();
+
+                //check for user in group
+                SqlCommand sql_cm1 = null;
+                SqlDataReader sql_rd1 = null;
+
+                sql_cm1 = new SqlCommand();
+                sql_cm1.Connection = sqlConnection;
+                sql_cm1.CommandType = CommandType.Text;
+                sql_cm1.CommandText = @"SELECT groups_id FROM ugp_users2groups WHERE users_id = @users_id";
+                sql_cm1.Parameters.Add("@users_id", SqlDbType.Int).Value = userId;
+                sql_rd1 = sql_cm1.ExecuteReader();
+                while (sql_rd1.Read())
+                {
+                    int groups_id = sql_rd1.GetInt32(0);
+                    if (!groupsId.Contains(groups_id))
+                        groupsId.Add(groups_id);
+                }
+
+                sql_rd1.Close();
+
+                sql_rd1.Dispose();
+                sql_cm1.Dispose();
+
+                //add members groups
+                List<int> groupsIdt = new List<int>();
+                foreach (int groupIdsub in groupsId)
+                {
+                    GetGroupsIdsMembersOf(sqlConnection, groupIdsub, ref groupsIdt, true);
+                }
+                foreach (int groupIdsub in groupsIdt)
+                {
+                    if (!groupsId.Contains(groupIdsub))
+                        groupsId.Add(groupIdsub);
+                }
+
+                ret = groupsId;
+            }
+            catch
+            {
+                sqlConnection.Close();
+            }
+
+            return ret;
+        }
+        public IList<int> GetUserGroupsId(int userId)
+        {
+            return GetUserGroupsId(this._sqlConnection, userId);
+        }
+
+
+        /// <summary>
+        /// Get all groups of a user
+        /// </summary>
+        /// <param name="sqlConnection"></param>
+        /// <param name="userId"></param>
+        /// <param name="groupId"></param>
+        /// <param name="recursiveCheckGroups"></param>
+        /// <returns></returns>
+        public static IList<string> GetUserGroups(SqlConnection sqlConnection, int userId)
+        {
+            List<string> ret = new List<string>();
+
+            //get groups id
+            List<int> groupIds = GetUserGroupsId(sqlConnection, userId).ToList();
+            if (groupIds.Count == 0)
+                return ret;
+
+            if (!OpenSQLConnection(sqlConnection))
+                return ret;
+
+            try
+            {
+                foreach (int groupId in groupIds)
+                {
+                    SqlCommand sql_cm1 = null;
+                    SqlDataReader sql_rd1 = null;
+
+                    //get permission name
+                    sql_cm1 = new SqlCommand();
+                    sql_cm1.Connection = sqlConnection;
+                    sql_cm1.CommandType = CommandType.Text;
+                    sql_cm1.CommandText = @"SELECT groups_name FROM ugp_groups WHERE groups_id = @groups_id";
+                    sql_cm1.Parameters.Add("@groups_id", SqlDbType.Int).Value = groupId;
+                    sql_rd1 = sql_cm1.ExecuteReader();
+                    if (sql_rd1.Read())
+                    {
+                        string groups_name = sql_rd1.GetString(0);
+                        if (!ret.Contains(groups_name))
+                            ret.Add(groups_name);
+                    }
+                    sql_rd1.Close();
+
+                    sql_rd1.Dispose();
+                    sql_cm1.Dispose();
+                }
+
+            }
+            catch
+            {
+                sqlConnection.Close();
+            }
+
+            return ret;
+        }
+        public IList<string> GetUserGroups(int userId)
+        {
+            return GetUserGroups(this._sqlConnection, userId);
+        }
+
+
+        /// <summary>
         /// Get all Permissions for a Module
         /// </summary>
         /// <param name="sqlConnection"></param>
@@ -898,7 +1195,8 @@ WHERE
         {
             return GetPermissionsId(this._sqlConnection, moduleId);
         }
-        
+
+
         /// <summary>
         /// Get all groups of which the select Group is memberOf
         /// </summary>
