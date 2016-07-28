@@ -1,8 +1,5 @@
-﻿using System;
-using System.Linq;
-using System.Collections.Generic;
+﻿using AB.Permissions.Model.Entity;
 using NUnit.Framework;
-using AB.Permissions.Model.Entity;
 
 namespace AB.Permissions.Model.Test
 {
@@ -127,12 +124,11 @@ namespace AB.Permissions.Model.Test
 
             permissions2.permissions_name = permissions_name;
             Assert.IsFalse(permissionsmodel.Permissions.CanUpdate(permissions2));
-            permissions2 = permissionsmodel.Permissions.FirstOrDefault(r => r.permissions_name == permissions_name2);
 
-            permissionsmodel.Permissions.Remove(permissions);
-            permissionsmodel.Permissions.Remove(permissions2);
-            permissionsmodel.Modules.Remove(modules);
-            permissionsmodel.Applications.Remove(applications);
+            permissionsmodel.Permissions.Remove(permissionsmodel.Permissions.Find(permissions.permissions_id));
+            permissionsmodel.Permissions.Remove(permissionsmodel.Permissions.FirstOrDefault(r => r.permissions_name == permissions_name2));
+            permissionsmodel.Modules.Remove(permissionsmodel.Modules.Find(modules.modules_id));
+            permissionsmodel.Applications.Remove(permissionsmodel.Applications.Find(applications.applications_id));
         }
 
         [Test]
@@ -165,9 +161,11 @@ namespace AB.Permissions.Model.Test
             Assert.IsTrue(permissionsmodel.Permissions.CanRemove(permissions));
 
             permissionsmodel.PermissionsMembers.Remove(permissionsmembers);
-            
+
             permissionsmodel.Permissions.Remove(permissions);
             permissionsmodel.Modules.Remove(modules);
+            modules = permissionsmodel.Modules.Find(modules.modules_id);
+            applications = permissionsmodel.Applications.Find(applications.applications_id);
             permissionsmodel.Applications.Remove(applications);
         }
     }

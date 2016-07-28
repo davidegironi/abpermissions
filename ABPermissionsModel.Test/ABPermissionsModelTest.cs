@@ -1,7 +1,6 @@
-﻿using System;
-using System.Configuration;
-using System.Linq;
-using NUnit.Framework;
+﻿using NUnit.Framework;
+using System;
+using System.Threading;
 
 namespace AB.Permissions.Model.Test
 {
@@ -18,6 +17,8 @@ namespace AB.Permissions.Model.Test
 
         private string GetRandomString(int length)
         {
+            Thread.Sleep(1);
+
             string ret = "";
 
             string chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";

@@ -1,8 +1,5 @@
-﻿using System;
-using System.Linq;
-using System.Collections.Generic;
+﻿using AB.Permissions.Model.Entity;
 using NUnit.Framework;
-using AB.Permissions.Model.Entity;
 
 namespace AB.Permissions.Model.Test
 {
@@ -135,7 +132,9 @@ namespace AB.Permissions.Model.Test
 
             Assert.IsTrue(permissionsmodel.Modules.CanRemove(modules));
 
+            modules = permissionsmodel.Modules.Find(modules.modules_id);
             permissionsmodel.Modules.Remove(modules);
+            applications = permissionsmodel.Applications.Find(applications.applications_id);
             permissionsmodel.Applications.Remove(applications);
         }
     }

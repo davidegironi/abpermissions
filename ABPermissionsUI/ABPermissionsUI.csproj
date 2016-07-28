@@ -33,6 +33,10 @@
     <Prefer32Bit>false</Prefer32Bit>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="ABPermissionsClient, Version=1.1.19912.49, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Ext\ABUIGHF\ABPermissionsClient.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Core" />
     <Reference Include="System.Drawing" />
@@ -57,12 +61,6 @@
     <EmbeddedResource Include="ABPermissionsUserControl.resx">
       <DependentUpon>ABPermissionsUserControl.cs</DependentUpon>
     </EmbeddedResource>
-  </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\ABPermissionsClient\ABPermissionsClient.csproj">
-      <Project>{87418a49-8fd4-4a77-af84-3e5d41153a26}</Project>
-      <Name>ABPermissionsClient</Name>
-    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
