@@ -17,6 +17,7 @@ using AB.UsersGroups.Model;
 using AB.Permissions.Manager.Objects.View;
 using AB.UI.GHF;
 using AB.Data.Model.Helpers;
+using Zuby.ADGV;
 
 namespace AB.Permissions.Manager
 {
@@ -40,12 +41,9 @@ namespace AB.Permissions.Manager
 
         protected override void InitializeTabElements()
         {
-            //set sort on View bindingSource
-            vPermissionsBindingSource.Sort = "name";
-            vPermissionsmembersBindingSource.Sort = "type DESC";
-
             //set Readonly OnSetEditingMode for Controls
             DisableReadonlyCheckOnSetEditingModeControlCollection.Add(typeof(DataGridView));
+            DisableReadonlyCheckOnSetEditingModeControlCollection.Add(typeof(AdvancedDataGridView));
 
             //set Main BindingSource
             BindingSourceMain = vPermissionsBindingSource;
@@ -133,6 +131,11 @@ namespace AB.Permissions.Manager
 
         private void FormPermissions_Load(object sender, EventArgs e)
         {
+            //set main sort
+            IsBindingSourceLoading = true;
+            advancedDataGridView_main.SortASC(advancedDataGridView_main.Columns[1]);
+            IsBindingSourceLoading = false;
+
             IsBindingSourceLoading = true;
 
             //load applications combobox
@@ -155,11 +158,19 @@ namespace AB.Permissions.Manager
 
             IsBindingSourceLoading = false;
 
-            ReloadView();
+            comboBox_search_applications_id_SelectedIndexChanged(sender, e);
         }
 
         private object GetDataSource_main()
         {
+            //set sub sort
+            IsBindingSourceLoading = true;
+            advancedDataGridView_tabMembers_main.CleanFilterAndSort();
+            advancedDataGridView_tabMembers_main.SortASC(advancedDataGridView_tabMembers_main.Columns[0]);
+            advancedDataGridView_tabMembers_main.SortASC(advancedDataGridView_tabMembers_main.Columns[1]);
+            advancedDataGridView_tabMembers_main.SortASC(advancedDataGridView_tabMembers_main.Columns[2]);
+            IsBindingSourceLoading = false;
+
             int modules_id = -1;
             if (comboBox_search_modules_id.SelectedIndex != -1)
                 modules_id = Convert.ToInt32(comboBox_search_modules_id.SelectedValue);
@@ -174,6 +185,26 @@ namespace AB.Permissions.Manager
                 }).ToList();
 
             return ABDataTableUtils.ToDataTable<VPermissions>(vPermissions);
+        }
+
+        /// <summary>
+        /// Filter handler
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void advancedDataGridView_main_FilterStringChanged(object sender, EventArgs e)
+        {
+            vPermissionsBindingSource.Filter = advancedDataGridView_main.FilterString;
+        }
+
+        /// <summary>
+        /// Sorter handler
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void advancedDataGridView_main_SortStringChanged(object sender, EventArgs e)
+        {
+            vPermissionsBindingSource.Sort = advancedDataGridView_main.SortString;
         }
 
         private void comboBox_search_applications_id_SelectedIndexChanged(object sender, EventArgs e)
@@ -206,60 +237,7 @@ namespace AB.Permissions.Manager
             ReloadView();
         }
 
-
-        #region filters
-
-        private void UnsetFilter()
-        {
-            IsBindingSourceLoading = true;
-            textBox_filter_permissions_id.Text = "";
-            textBox_filter_name.Text = "";
-            IsBindingSourceLoading = false;
-            SetFilter();
-        }
-
-        private void SetFilter()
-        {
-            try
-            {
-                string filter_s = string.Empty;
-                if (textBox_filter_permissions_id.Text.CompareTo(string.Empty) != 0)
-                {
-                    try
-                    {
-                        int permissions_idf = Convert.ToInt32(textBox_filter_permissions_id.Text);
-                        if (filter_s.CompareTo(string.Empty) != 0)
-                            filter_s += " AND ";
-                        filter_s +=
-                                "permissions_id = " + permissions_idf;
-                    }
-                    catch { }
-                }
-                if (textBox_filter_name.Text.CompareTo(string.Empty) != 0)
-                {
-                    if (filter_s.CompareTo(string.Empty) != 0)
-                        filter_s += " AND ";
-                    filter_s +=
-                            "name LIKE '%" + textBox_filter_name.Text + "%'";
-                }
-                vPermissionsBindingSource.Filter = filter_s;
-            }
-            catch { }
-        }
-
-        private void textBox_filter_name_TextChanged(object sender, EventArgs e)
-        {
-            SetFilter();
-        }
-
-        private void textBox_filter_permissions_id_TextChanged(object sender, EventArgs e)
-        {
-            SetFilter();
-        }
-
-        #endregion
-
-
+        
         #region tabHome
 
         private object GetDataSourceEdit_tabHome()
@@ -317,10 +295,30 @@ namespace AB.Permissions.Manager
         }
 
         #endregion
-    
+
 
         #region tabMembers
-        
+
+        /// <summary>
+        /// Filter handler
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void advancedDataGridView_tabMembers_main_FilterStringChanged(object sender, EventArgs e)
+        {
+            vPermissionsmembersBindingSource.Filter = advancedDataGridView_tabMembers_main.FilterString;
+        }
+
+        /// <summary>
+        /// Sorter handler
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void advancedDataGridView_tabMembers_main_SortStringChanged(object sender, EventArgs e)
+        {
+            vPermissionsmembersBindingSource.Sort = advancedDataGridView_tabMembers_main.SortString;
+        }
+
         private object GetDataSourceList_tabMembers()
         {
             object ret = null;

@@ -37,6 +37,9 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\packages\Ext\ABUIGHF\ABPermissionsClient.dll</HintPath>
     </Reference>
+    <Reference Include="AdvancedDataGridView">
+      <HintPath>..\..\..\ABLogger\ABLogger\packages\Ext\AdvancedDataGridView\AdvancedDataGridView.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Core" />
     <Reference Include="System.Drawing" />

@@ -24,7 +24,30 @@ namespace AB.Permissions.UI
 
         private void ABPermissionsUserControl_Load(object sender, EventArgs e)
         {
-            vUserControlPermissionsBindingSource.Sort = "application";
+            //set main sort
+            advancedDataGridView_main.SortASC(advancedDataGridView_main.Columns[0]);
+            advancedDataGridView_main.SortASC(advancedDataGridView_main.Columns[1]);
+            advancedDataGridView_main.SortASC(advancedDataGridView_main.Columns[2]);
+        }
+
+        /// <summary>
+        /// Filter handler
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void advancedDataGridView_main_FilterStringChanged(object sender, EventArgs e)
+        {
+            vUserControlPermissionsBindingSource.Filter = advancedDataGridView_main.FilterString;
+        }
+
+        /// <summary>
+        /// Sorter handler
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void advancedDataGridView_main_SortStringChanged(object sender, EventArgs e)
+        {
+            vUserControlPermissionsBindingSource.Sort = advancedDataGridView_main.SortString;
         }
 
         /// <summary>
@@ -78,53 +101,7 @@ namespace AB.Permissions.UI
 
             ReloadData(sqlConnection, userId);
         }
-
-        private void SetFilter()
-        {
-            try
-            {
-                string filter_s = string.Empty;
-                if (textBox_filter_application.Text.CompareTo(string.Empty) != 0)
-                {
-                    if (filter_s.CompareTo(string.Empty) != 0)
-                        filter_s += " AND ";
-                    filter_s +=
-                            "application LIKE '%" + textBox_filter_application.Text + "%'";
-                }
-                if (textBox_filter_module.Text.CompareTo(string.Empty) != 0)
-                {
-                    if (filter_s.CompareTo(string.Empty) != 0)
-                        filter_s += " AND ";
-                    filter_s +=
-                            "module LIKE '%" + textBox_filter_module.Text + "%'";
-                }
-                if (textBox_filter_permission.Text.CompareTo(string.Empty) != 0)
-                {
-                    if (filter_s.CompareTo(string.Empty) != 0)
-                        filter_s += " AND ";
-                    filter_s +=
-                            "permission LIKE '%" + textBox_filter_permission.Text + "%'";
-                }
-                vUserControlPermissionsBindingSource.Filter = filter_s;
-            }
-            catch { }
-        }
-
-        private void textBox_filter_application_TextChanged(object sender, EventArgs e)
-        {
-            SetFilter();
-        }
-
-        private void textBox_filter_module_TextChanged(object sender, EventArgs e)
-        {
-            SetFilter();
-        }
-
-        private void textBox_filter_permission_TextChanged(object sender, EventArgs e)
-        {
-            SetFilter();
-        }
-
+        
         /// <summary>
         /// Define the ComboBoxItem helper
         /// </summary>

@@ -14,6 +14,7 @@ using AB.Permissions.Model;
 using AB.Permissions.Manager.Objects.View;
 using AB.UI.GHF;
 using AB.Data.Model.Helpers;
+using Zuby.ADGV;
 
 namespace AB.Permissions.Manager
 {
@@ -35,11 +36,9 @@ namespace AB.Permissions.Manager
 
         protected override void InitializeTabElements()
         {
-            //set sort on View bindingSource
-            vModulesBindingSource.Sort = "Name";
-
             //set Readonly OnSetEditingMode for Controls
             DisableReadonlyCheckOnSetEditingModeControlCollection.Add(typeof(DataGridView));
+            DisableReadonlyCheckOnSetEditingModeControlCollection.Add(typeof(AdvancedDataGridView));
 
             //set Main BindingSource
             BindingSourceMain = vModulesBindingSource;
@@ -94,6 +93,11 @@ namespace AB.Permissions.Manager
 
         private void FormModules_Load(object sender, EventArgs e)
         {
+            //set main sort
+            IsBindingSourceLoading = true;
+            advancedDataGridView_main.SortASC(advancedDataGridView_main.Columns[1]);
+            IsBindingSourceLoading = false;
+
             IsBindingSourceLoading = true;
 
             //load applications combobox
@@ -125,6 +129,26 @@ namespace AB.Permissions.Manager
             return ABDataTableUtils.ToDataTable<VModules>(vModules);
         }
 
+        /// <summary>
+        /// Filter handler
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void advancedDataGridView_main_FilterStringChanged(object sender, EventArgs e)
+        {
+            vModulesBindingSource.Filter = advancedDataGridView_main.FilterString;
+        }
+
+        /// <summary>
+        /// Sorter handler
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void advancedDataGridView_main_SortStringChanged(object sender, EventArgs e)
+        {
+            vModulesBindingSource.Sort = advancedDataGridView_main.SortString;
+        }
+
         private void comboBox_search_applications_id_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (IsBindingSourceLoading)
@@ -133,60 +157,7 @@ namespace AB.Permissions.Manager
             ReloadView();
         }
 
-
-        #region filters
-
-        private void UnsetFilter()
-        {
-            IsBindingSourceLoading = true;
-            textBox_filter_modules_id.Text = "";
-            textBox_filter_name.Text = "";
-            IsBindingSourceLoading = false;
-            SetFilter();
-        }
-
-        private void SetFilter()
-        {
-            try
-            {
-                string filter_s = string.Empty;
-                if (textBox_filter_modules_id.Text.CompareTo(string.Empty) != 0)
-                {
-                    try
-                    {
-                        int modules_idf = Convert.ToInt32(textBox_filter_modules_id.Text);
-                        if (filter_s.CompareTo(string.Empty) != 0)
-                            filter_s += " AND ";
-                        filter_s +=
-                                "modules_id = " + modules_idf;
-                    }
-                    catch { }
-                }
-                if (textBox_filter_name.Text.CompareTo(string.Empty) != 0)
-                {
-                    if (filter_s.CompareTo(string.Empty) != 0)
-                        filter_s += " AND ";
-                    filter_s +=
-                            "name LIKE '%" + textBox_filter_name.Text + "%'";
-                }
-                vModulesBindingSource.Filter = filter_s;
-            }
-            catch { }
-        }
-
-        private void textBox_filter_name_TextChanged(object sender, EventArgs e)
-        {
-            SetFilter();
-        }
-
-        private void textBox_filter_modules_id_TextChanged(object sender, EventArgs e)
-        {
-            SetFilter();
-        }
-
-        #endregion
-
-
+        
         #region tabHome
 
         private object GetDataSourceEdit_tabHome()

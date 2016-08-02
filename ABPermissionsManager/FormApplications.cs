@@ -14,6 +14,7 @@ using AB.Permissions.Manager.Objects.View;
 using AB.Permissions.Model;
 using AB.Permissions.Model.Entity;
 using AB.UI.GHF;
+using Zuby.ADGV;
 
 namespace AB.Permissions.Manager
 {
@@ -35,11 +36,9 @@ namespace AB.Permissions.Manager
 
         protected override void InitializeTabElements()
         {
-            //set sort on View bindingSource
-            vApplicationsBindingSource.Sort = "Name";
-
             //set Readonly OnSetEditingMode for Controls
             DisableReadonlyCheckOnSetEditingModeControlCollection.Add(typeof(DataGridView));
+            DisableReadonlyCheckOnSetEditingModeControlCollection.Add(typeof(AdvancedDataGridView));
 
             //set Main BindingSource
             BindingSourceMain = vApplicationsBindingSource;
@@ -93,6 +92,11 @@ namespace AB.Permissions.Manager
 
         private void FormApplications_Load(object sender, EventArgs e)
         {
+            //set main sort
+            IsBindingSourceLoading = true;
+            advancedDataGridView_main.SortASC(advancedDataGridView_main.Columns[1]);
+            IsBindingSourceLoading = false;
+
             ReloadView();
         }
 
@@ -109,60 +113,27 @@ namespace AB.Permissions.Manager
             return ABDataTableUtils.ToDataTable<VApplications>(vApplications);
         }
 
-
-        #region filters
-
-        private void UnsetFilter()
+        /// <summary>
+        /// Filter handler
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void advancedDataGridView_main_FilterStringChanged(object sender, EventArgs e)
         {
-            IsBindingSourceLoading = true;
-            textBox_filter_applications_id.Text = "";
-            textBox_filter_name.Text = "";
-            IsBindingSourceLoading = false;
-            SetFilter();
+            vApplicationsBindingSource.Filter = advancedDataGridView_main.FilterString;
         }
 
-        private void SetFilter()
+        /// <summary>
+        /// Sorter handler
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void advancedDataGridView_main_SortStringChanged(object sender, EventArgs e)
         {
-            try
-            {
-                string filter_s = string.Empty;
-                if (textBox_filter_applications_id.Text.CompareTo(string.Empty) != 0)
-                {
-                    try
-                    {
-                        int applications_idf = Convert.ToInt32(textBox_filter_applications_id.Text);
-                        if (filter_s.CompareTo(string.Empty) != 0)
-                            filter_s += " AND ";
-                        filter_s +=
-                                "applications_id = " + applications_idf;
-                    }
-                    catch { }
-                }
-                if (textBox_filter_name.Text.CompareTo(string.Empty) != 0)
-                {
-                    if (filter_s.CompareTo(string.Empty) != 0)
-                        filter_s += " AND ";
-                    filter_s +=
-                            "name LIKE '%" + textBox_filter_name.Text + "%'";
-                }
-                vApplicationsBindingSource.Filter = filter_s;
-            }
-            catch { }
+            vApplicationsBindingSource.Sort = advancedDataGridView_main.SortString;
         }
 
-        private void textBox_filter_applications_id_TextChanged(object sender, EventArgs e)
-        {
-            SetFilter();
-        }
-
-        private void textBox_filter_name_TextChanged(object sender, EventArgs e)
-        {
-            SetFilter();
-        }
-
-        #endregion
-
-
+        
         #region tabHome
 
         private object GetDataSourceEdit_tabHome()
