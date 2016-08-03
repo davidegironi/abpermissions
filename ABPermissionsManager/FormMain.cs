@@ -5,8 +5,8 @@
 // Please refer to LICENSE file for licensing information.
 #endregion
 
-using System;
 using AB.UI.GHF;
+using System;
 
 namespace AB.Permissions.Manager
 {

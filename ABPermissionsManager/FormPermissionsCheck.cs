@@ -5,12 +5,13 @@
 // Please refer to LICENSE file for licensing information.
 #endregion
 
+using AB.UI.GHF;
+using AB.UsersGroups.Model;
+using AB.Utils.UI.Helpers;
 using System;
 using System.Configuration;
 using System.Linq;
-using AB.UI.GHF;
-using AB.UsersGroups.Model;
-using AB.UsersGroups.Model.Entity;
+using System.Windows.Forms;
 
 namespace AB.Permissions.Manager
 {
@@ -43,17 +44,21 @@ namespace AB.Permissions.Manager
 
             IsBindingSourceLoading = false;
         }
-        
-        private void comboBox_users_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            if (IsBindingSourceLoading)
-                return;
 
+        private void button_filters_check_Click(object sender, EventArgs e)
+        {
             if (comboBox_users.SelectedIndex != -1)
             {
+                Cursor.Current = Cursors.WaitCursor;
                 int userId = Convert.ToInt32(comboBox_users.SelectedValue);
                 abPermissionsUserControl_main.ReloadData(_permissionsConnectionString, userId);
+                Cursor.Current = Cursors.Default;
             }
+        }
+
+        private void comboBox_users_KeyPress(object sender, System.Windows.Forms.KeyPressEventArgs e)
+        {
+            ComboBoxHelper.AutoCompleteOnKeyPress((ComboBox)sender, e);
         }
 
     }

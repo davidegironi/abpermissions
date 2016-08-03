@@ -5,12 +5,12 @@
 // Please refer to LICENSE file for licensing information.
 #endregion
 
+using AB.Permissions.Model;
+using NDesk.Options;
 using System;
 using System.Configuration;
 using System.Data.Entity.Core.EntityClient;
 using System.Data.SqlClient;
-using AB.Permissions.Model;
-using NDesk.Options;
 
 namespace AB.Permissions.Importer
 {
@@ -48,7 +48,7 @@ namespace AB.Permissions.Importer
                     v => addallowall = Boolean.Parse(v) },
                 { "g|addallowgroups=", "add allow to groups names as default permission member (use comma separator for multiple)",
                     v => addallowgroups = v },
-                { "h|help",  "show help", 
+                { "h|help",  "show help",
                     v => showhelp = v != null }
             };
 
@@ -138,7 +138,7 @@ namespace AB.Permissions.Importer
                     configuration.ConnectionStrings.ConnectionStrings.Remove("usersgroupsEntities");
                     configuration.ConnectionStrings.ConnectionStrings.Add(connectionStringSettingsUsersgroups);
                 }
-                
+
                 //save configurationfile
                 configuration.Save(ConfigurationSaveMode.Modified);
                 ConfigurationManager.RefreshSection("connectionStrings");

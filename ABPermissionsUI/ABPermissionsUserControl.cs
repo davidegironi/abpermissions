@@ -5,13 +5,13 @@
 // Please refer to LICENSE file for licensing information.
 #endregion
 
+using AB.Permissions.UI.Objects.View;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Data.SqlClient;
 using System.Linq;
 using System.Windows.Forms;
-using System.Data.SqlClient;
-using AB.Permissions.UI.Objects.View;
 
 namespace AB.Permissions.UI
 {
@@ -58,11 +58,11 @@ namespace AB.Permissions.UI
         public void ReloadData(SqlConnection sqlConnection, int userId)
         {
             IEnumerable<VPermissionsUserControl> usercontrolpermissions = Enumerable.Empty<VPermissionsUserControl>();
-            
+
             DataTable usercontrolpermissionsDataTable = new DataTable();
             usercontrolpermissionsDataTable.Columns.Add("permissions_id", typeof(int));
-	        usercontrolpermissionsDataTable.Columns.Add("application", typeof(string));
-	        usercontrolpermissionsDataTable.Columns.Add("module", typeof(string));
+            usercontrolpermissionsDataTable.Columns.Add("application", typeof(string));
+            usercontrolpermissionsDataTable.Columns.Add("module", typeof(string));
             usercontrolpermissionsDataTable.Columns.Add("permission", typeof(string));
 
             ABPermissionsClient permissionsclient = new ABPermissionsClient(sqlConnection, userId);
@@ -101,7 +101,7 @@ namespace AB.Permissions.UI
 
             ReloadData(sqlConnection, userId);
         }
-        
+
         /// <summary>
         /// Define the ComboBoxItem helper
         /// </summary>

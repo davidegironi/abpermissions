@@ -5,9 +5,9 @@
 // Please refer to LICENSE file for licensing information.
 #endregion
 
-using System;
 using AB.Data.Model;
 using AB.Permissions.Model.Entity;
+using System;
 
 namespace AB.Permissions.Model
 {
@@ -18,7 +18,7 @@ namespace AB.Permissions.Model
         public ModulesRepository Modules { get; private set; }
         public PermissionsRepository Permissions { get; private set; }
         public PermissionsMembersRepository PermissionsMembers { get; private set; }
-                
+
         /// <summary>
         /// Initialize Permissions Model
         /// </summary>

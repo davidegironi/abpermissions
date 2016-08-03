@@ -5,14 +5,13 @@
 // Please refer to LICENSE file for licensing information.
 #endregion
 
+using AB.Permissions.Importer.Objects;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Xml.Serialization;
-using AB.Permissions;
-using AB.Permissions.Importer.Objects;
 
 namespace AB.Permissions.Importer
 {

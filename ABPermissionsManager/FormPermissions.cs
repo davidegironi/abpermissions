@@ -5,18 +5,18 @@
 // Please refer to LICENSE file for licensing information.
 #endregion
 
+using AB.Data.Model.Helpers;
+using AB.Permissions.Manager.Objects.View;
+using AB.Permissions.Model;
+using AB.Permissions.Model.Entity;
+using AB.UI.GHF;
+using AB.UsersGroups.Model;
+using AB.Utils.UI.Helpers;
 using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
 using System.Windows.Forms;
-using AB.Permissions.Model.Entity;
-using AB.Permissions.Model;
-using AB.UsersGroups.Model.Entity;
-using AB.UsersGroups.Model;
-using AB.Permissions.Manager.Objects.View;
-using AB.UI.GHF;
-using AB.Data.Model.Helpers;
 using Zuby.ADGV;
 
 namespace AB.Permissions.Manager
@@ -143,7 +143,7 @@ namespace AB.Permissions.Manager
             comboBox_search_applications_id.DisplayMember = "name";
             comboBox_search_applications_id.ValueMember = "applications_id";
             comboBox_search_applications_id.SelectedIndex = -1;
-            
+
             //load members users combobox
             comboBox_tabMembers_users.DataSource = usersgroupsmodel.Users.List().Select(r => new { name = r.users_username + " - " + r.users_displayname + " (" + r.users_id.ToString() + ")", r.users_id }).OrderBy(r => r.name).ToArray();
             comboBox_tabMembers_users.DisplayMember = "name";
@@ -187,24 +187,19 @@ namespace AB.Permissions.Manager
             return ABDataTableUtils.ToDataTable<VPermissions>(vPermissions);
         }
 
-        /// <summary>
-        /// Filter handler
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
         private void advancedDataGridView_main_FilterStringChanged(object sender, EventArgs e)
         {
             vPermissionsBindingSource.Filter = advancedDataGridView_main.FilterString;
         }
 
-        /// <summary>
-        /// Sorter handler
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
         private void advancedDataGridView_main_SortStringChanged(object sender, EventArgs e)
         {
             vPermissionsBindingSource.Sort = advancedDataGridView_main.SortString;
+        }
+
+        private void button_filters_reload_Click(object sender, EventArgs e)
+        {
+            ReloadView();
         }
 
         private void comboBox_search_applications_id_SelectedIndexChanged(object sender, EventArgs e)
@@ -237,7 +232,7 @@ namespace AB.Permissions.Manager
             ReloadView();
         }
 
-        
+
         #region tabHome
 
         private object GetDataSourceEdit_tabHome()
@@ -299,21 +294,11 @@ namespace AB.Permissions.Manager
 
         #region tabMembers
 
-        /// <summary>
-        /// Filter handler
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
         private void advancedDataGridView_tabMembers_main_FilterStringChanged(object sender, EventArgs e)
         {
             vPermissionsmembersBindingSource.Filter = advancedDataGridView_tabMembers_main.FilterString;
         }
 
-        /// <summary>
-        /// Sorter handler
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
         private void advancedDataGridView_tabMembers_main_SortStringChanged(object sender, EventArgs e)
         {
             vPermissionsmembersBindingSource.Sort = advancedDataGridView_tabMembers_main.SortString;
@@ -367,18 +352,18 @@ namespace AB.Permissions.Manager
             comboBox_tabMembers_users.SelectedIndex = -1;
             radioButton_tabMembers_deny.Checked = true;
             if (ret != null)
-            { 
-                if(((ugp_permissionsmembers)ret).groups_id != null)
+            {
+                if (((ugp_permissionsmembers)ret).groups_id != null)
                 {
                     radioButton_tabMembers_groups.Checked = true;
                     comboBox_tabMembers_groups.SelectedValue = ((ugp_permissionsmembers)ret).groups_id;
                 }
-                else if(((ugp_permissionsmembers)ret).users_id != null)
+                else if (((ugp_permissionsmembers)ret).users_id != null)
                 {
                     radioButton_tabMembers_users.Checked = true;
                     comboBox_tabMembers_users.SelectedValue = ((ugp_permissionsmembers)ret).users_id;
                 }
-                if(((ugp_permissionsmembers)ret).permissionsmembers_allowdeny == 1)
+                if (((ugp_permissionsmembers)ret).permissionsmembers_allowdeny == 1)
                 {
                     radioButton_tabMembers_allow.Checked = true;
                 }
@@ -413,7 +398,7 @@ namespace AB.Permissions.Manager
                 }
             }
         }
-        
+
         private void Add_tabMembers(object item)
         {
             if (radioButton_tabMembers_users.Checked && comboBox_tabMembers_users.SelectedIndex != -1)
@@ -433,7 +418,7 @@ namespace AB.Permissions.Manager
 
             ABUIGHFData.Add<ugp_permissionsmembers, ABPermissionsModel>(permissionsmodel.PermissionsMembers, item);
         }
-        
+
         private void Remove_tabMembers(object item)
         {
             ABUIGHFData.Remove<ugp_permissionsmembers, ABPermissionsModel>(permissionsmodel.PermissionsMembers, item);
@@ -476,9 +461,17 @@ namespace AB.Permissions.Manager
             }
         }
 
+        private void comboBox_tabMembers_users_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            ComboBoxHelper.AutoCompleteOnKeyPress((ComboBox)sender, e);
+        }
+
+        private void comboBox_tabMembers_groups_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            ComboBoxHelper.AutoCompleteOnKeyPress((ComboBox)sender, e);
+        }
+
         #endregion
 
-
-                
     }
 }

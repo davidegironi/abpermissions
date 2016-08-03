@@ -109,6 +109,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Helpers\ComboBoxHelper.cs" />
     <Compile Include="Objects\View\VPermissionsmembers.cs" />
     <Compile Include="Objects\View\VApplications.cs" />
     <Compile Include="Objects\View\VModules.cs" />

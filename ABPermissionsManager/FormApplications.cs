@@ -5,15 +5,15 @@
 // Please refer to LICENSE file for licensing information.
 #endregion
 
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Windows.Forms;
 using AB.Data.Model.Helpers;
 using AB.Permissions.Manager.Objects.View;
 using AB.Permissions.Model;
 using AB.Permissions.Model.Entity;
 using AB.UI.GHF;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Windows.Forms;
 using Zuby.ADGV;
 
 namespace AB.Permissions.Manager
@@ -113,27 +113,22 @@ namespace AB.Permissions.Manager
             return ABDataTableUtils.ToDataTable<VApplications>(vApplications);
         }
 
-        /// <summary>
-        /// Filter handler
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
         private void advancedDataGridView_main_FilterStringChanged(object sender, EventArgs e)
         {
             vApplicationsBindingSource.Filter = advancedDataGridView_main.FilterString;
         }
 
-        /// <summary>
-        /// Sorter handler
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
         private void advancedDataGridView_main_SortStringChanged(object sender, EventArgs e)
         {
             vApplicationsBindingSource.Sort = advancedDataGridView_main.SortString;
         }
 
-        
+        private void button_filters_reload_Click(object sender, EventArgs e)
+        {
+            ReloadView();
+        }
+
+
         #region tabHome
 
         private object GetDataSourceEdit_tabHome()
