@@ -16,8 +16,8 @@ namespace AB.Permissions.Importer.Objects
     {
         [XmlElement("Name")]
         public string Name { get; set; }
-        [XmlArray("Settings")]
-        [XmlArrayItem("Setting", typeof(PermissionsImportXMLPermissions))]
+        [XmlArray("Permissions")]
+        [XmlArrayItem("Permission", typeof(PermissionsImportXMLPermissions))]
         public List<PermissionsImportXMLPermissions> Permissions { get; set; }
     }
 }

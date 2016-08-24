@@ -57,11 +57,20 @@ namespace AB.Permissions.Importer
             }
             else
             {
+                Console.WriteLine(System.Reflection.Assembly.GetExecutingAssembly().GetName().Name);
+                Console.WriteLine("Running...");
+                Console.WriteLine();
+
                 string messages = "";
                 ABPermissionsImportBuild.LoadAndOutputPermissions(assemblyFilename, assemblyStaticClass, loadStaticMethod, outputFilename, ref messages);
                 Console.Write(messages);
-
+                if (!String.IsNullOrEmpty(messages))
+                    Console.WriteLine();
+                
+                Console.WriteLine("Operation completed.");
+#if DEBUG
                 Console.ReadKey();
+#endif
             }
 
         }

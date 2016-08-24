@@ -75,6 +75,10 @@ namespace AB.Permissions.Importer
             }
             else
             {
+                Console.WriteLine(System.Reflection.Assembly.GetExecutingAssembly().GetName().Name);
+                Console.WriteLine("Running...");
+                Console.WriteLine();
+
                 Configuration configuration = ConfigurationManager.OpenExeConfiguration(ConfigurationUserLevel.None);
 
                 //build permissions entityframework connection string and save to configuration file
@@ -149,16 +153,19 @@ namespace AB.Permissions.Importer
                 string messages = "";
                 ABPermissionsImport.ImportPermissions(filename, syncremote, addallowall, addallowgroups.Split(','), ref messages);
                 Console.Write(messages);
+                if (!String.IsNullOrEmpty(messages))
+                    Console.WriteLine();
 
                 //remove temporary created connection string
                 configuration.ConnectionStrings.ConnectionStrings.Remove("permissionsEntities");
                 configuration.ConnectionStrings.ConnectionStrings.Remove("usersgroupsEntities");
                 configuration.Save(ConfigurationSaveMode.Modified);
 
+                Console.WriteLine("Operation completed.");
+#if DEBUG
                 Console.ReadKey();
+#endif
             }
-
         }
-
     }
 }
