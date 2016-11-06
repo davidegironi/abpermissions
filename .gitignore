@@ -188,8 +188,16 @@ GeneratedArtifacts/
 _Pvt_Extensions/
 ModelManifest.xml
 
-# _DevTools
-_DevTools/
-
 # packages Ext
 !packages/Ext/
+
+# _DevTools
+_DevTools/out.txt
+_DevTools/TestResult.xml
+
+# App.config
+App.*.config
+
+# Other
+ABPermissionsImportBuilder.config.Debug.bat
+ABPermissionsImporter.config.Debug.bat

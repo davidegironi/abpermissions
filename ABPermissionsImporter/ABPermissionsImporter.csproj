@@ -70,8 +70,12 @@
     <Compile Include="Objects\PermissionsImportXMLPermissions.cs" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="ABPermissionsImporter.bat" />
-    <None Include="ABPermissionsImporter.config.bat" />
+    <None Include="ABPermissionsImporter.bat">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="ABPermissionsImporter.config.bat">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Include="App.config" />
     <Content Include="PermissionsImport.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
@@ -85,6 +89,9 @@
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <PostBuildEvent>if exist "$(ProjectDir)ABPermissionsImporter.config.Debug.bat" xcopy "$(ProjectDir)ABPermissionsImporter.config.Debug.bat" "$(TargetDir)ABPermissionsImporter.config.bat" /v /y</PostBuildEvent>
+  </PropertyGroup>
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.
   <Target Name="BeforeBuild">
