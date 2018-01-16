@@ -11,8 +11,6 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABPermissionsModel", "ABPer
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABPermissionsModel.Test", "ABPermissionsModel.Test\ABPermissionsModel.Test.csproj", "{8E33CD1F-E96C-4A00-A32C-A56E27DF9980}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABPermissionsModel.TestConsole", "ABPermissionsModel.TestConsole\ABPermissionsModel.TestConsole.csproj", "{7C427FDF-34DC-433D-B700-92A227170766}"
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABPermissionsUI", "ABPermissionsUI\ABPermissionsUI.csproj", "{01FF33F8-39AC-446A-9B0E-3FAE42B4E263}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABPermissionsImportBuilder", "ABPermissionsImportBuilder\ABPermissionsImportBuilder.csproj", "{2D6A7D43-6BC5-42B0-9515-EF5A133864D7}"
@@ -41,10 +39,6 @@ Global
 		{8E33CD1F-E96C-4A00-A32C-A56E27DF9980}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{8E33CD1F-E96C-4A00-A32C-A56E27DF9980}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{8E33CD1F-E96C-4A00-A32C-A56E27DF9980}.Release|Any CPU.Build.0 = Release|Any CPU
-		{7C427FDF-34DC-433D-B700-92A227170766}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{7C427FDF-34DC-433D-B700-92A227170766}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{7C427FDF-34DC-433D-B700-92A227170766}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{7C427FDF-34DC-433D-B700-92A227170766}.Release|Any CPU.Build.0 = Release|Any CPU
 		{01FF33F8-39AC-446A-9B0E-3FAE42B4E263}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{01FF33F8-39AC-446A-9B0E-3FAE42B4E263}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{01FF33F8-39AC-446A-9B0E-3FAE42B4E263}.Release|Any CPU.ActiveCfg = Release|Any CPU
