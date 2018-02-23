@@ -8,9 +8,12 @@
 using AB.Permissions.Importer.Objects;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Xml;
 using System.Xml.Serialization;
 
 namespace AB.Permissions.Importer
@@ -24,8 +27,9 @@ namespace AB.Permissions.Importer
         /// <param name="assemblyStaticClass"></param>
         /// <param name="loadStaticMethod"></param>
         /// <param name="outputFilename"></param>
+        /// <param name="configFilename"></param>
         /// <param name="messages"></param>
-        internal static void LoadAndOutputPermissions(string assemblyFilename, string assemblyStaticClass, string loadStaticMethod, string outputFilename, ref string messages)
+        internal static void LoadAndOutputPermissions(string assemblyFilename, string assemblyStaticClass, string loadStaticMethod, string outputFilename, string configFilename, ref string messages)
         {
             messages = "";
 
@@ -49,6 +53,41 @@ namespace AB.Permissions.Importer
             {
                 messages += "Can not find method \"" + loadStaticMethod + "\"\n";
                 return;
+            }
+
+            //load the redirected assemblies from config file
+            if (!String.IsNullOrEmpty(configFilename))
+            {
+                ExeConfigurationFileMap configMap = new ExeConfigurationFileMap();
+                if (File.Exists(configFilename))
+                {
+                    XmlDocument doc = new XmlDocument();
+                    doc.Load(configFilename);
+                    XmlNode root = doc.DocumentElement;
+                    XmlNamespaceManager assemblyBinding = new XmlNamespaceManager(doc.NameTable);
+                    assemblyBinding.AddNamespace("bindings", "urn:schemas-microsoft-com:asm.v1");
+                    foreach (XmlNode xdependentAssembly in root.SelectNodes("//bindings:dependentAssembly", assemblyBinding))
+                    {
+                        string assemblyFolder = Path.GetDirectoryName(Path.GetFullPath(assemblyPath));
+                        string shortName = xdependentAssembly["assemblyIdentity"].Attributes["name"].Value;
+                        string publicKeyToken = xdependentAssembly["assemblyIdentity"].Attributes["publicKeyToken"].Value;
+                        string targetVersion = xdependentAssembly["bindingRedirect"].Attributes["newVersion"].Value;
+                        ResolveEventHandler handler = null;
+                        handler = (sender, args) =>
+                        {
+                            AssemblyName requestedAssembly = new AssemblyName(args.Name);
+                            if (requestedAssembly.Name != shortName)
+                                return null;
+                            requestedAssembly.CodeBase = assemblyFolder + "\\" + shortName + ".dll";
+                            requestedAssembly.Version = new Version(targetVersion);
+                            requestedAssembly.SetPublicKeyToken(new AssemblyName("x, PublicKeyToken=" + publicKeyToken).GetPublicKeyToken());
+                            requestedAssembly.CultureInfo = CultureInfo.InvariantCulture;
+                            AppDomain.CurrentDomain.AssemblyResolve -= handler;
+                            return Assembly.Load(requestedAssembly);
+                        };
+                        AppDomain.CurrentDomain.AssemblyResolve += handler;
+                    }
+                }
             }
 
             //invoke method to get permission schema
