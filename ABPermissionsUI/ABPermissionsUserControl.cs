@@ -31,26 +31,6 @@ namespace AB.Permissions.UI
         }
 
         /// <summary>
-        /// Filter handler
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
-        private void advancedDataGridView_main_FilterStringChanged(object sender, EventArgs e)
-        {
-            vUserControlPermissionsBindingSource.Filter = advancedDataGridView_main.FilterString;
-        }
-
-        /// <summary>
-        /// Sorter handler
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
-        private void advancedDataGridView_main_SortStringChanged(object sender, EventArgs e)
-        {
-            vUserControlPermissionsBindingSource.Sort = advancedDataGridView_main.SortString;
-        }
-
-        /// <summary>
         /// Get all permissions for selected user
         /// </summary>
         /// <param name="sqlConnection"></param>

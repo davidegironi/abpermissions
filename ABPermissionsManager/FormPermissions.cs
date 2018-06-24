@@ -187,16 +187,6 @@ namespace AB.Permissions.Manager
             return ABDataTableUtils.ToDataTable<VPermissions>(vPermissions);
         }
 
-        private void advancedDataGridView_main_FilterStringChanged(object sender, EventArgs e)
-        {
-            vPermissionsBindingSource.Filter = advancedDataGridView_main.FilterString;
-        }
-
-        private void advancedDataGridView_main_SortStringChanged(object sender, EventArgs e)
-        {
-            vPermissionsBindingSource.Sort = advancedDataGridView_main.SortString;
-        }
-
         private void button_filters_reload_Click(object sender, EventArgs e)
         {
             ReloadView();
@@ -293,16 +283,6 @@ namespace AB.Permissions.Manager
 
 
         #region tabMembers
-
-        private void advancedDataGridView_tabMembers_main_FilterStringChanged(object sender, EventArgs e)
-        {
-            vPermissionsmembersBindingSource.Filter = advancedDataGridView_tabMembers_main.FilterString;
-        }
-
-        private void advancedDataGridView_tabMembers_main_SortStringChanged(object sender, EventArgs e)
-        {
-            vPermissionsmembersBindingSource.Sort = advancedDataGridView_tabMembers_main.SortString;
-        }
 
         private object GetDataSourceList_tabMembers()
         {

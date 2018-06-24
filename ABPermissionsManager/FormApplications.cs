@@ -113,16 +113,6 @@ namespace AB.Permissions.Manager
             return ABDataTableUtils.ToDataTable<VApplications>(vApplications);
         }
 
-        private void advancedDataGridView_main_FilterStringChanged(object sender, EventArgs e)
-        {
-            vApplicationsBindingSource.Filter = advancedDataGridView_main.FilterString;
-        }
-
-        private void advancedDataGridView_main_SortStringChanged(object sender, EventArgs e)
-        {
-            vApplicationsBindingSource.Sort = advancedDataGridView_main.SortString;
-        }
-
         private void button_filters_reload_Click(object sender, EventArgs e)
         {
             ReloadView();
