@@ -72,8 +72,9 @@
     <Reference Include="ABUsersGroupsModel">
       <HintPath>..\packages\Ext\ABUsersGroupsModel\ABUsersGroupsModel.dll</HintPath>
     </Reference>
-    <Reference Include="AdvancedDataGridView">
-      <HintPath>..\..\..\ABLogger\ABLogger\packages\Ext\AdvancedDataGridView\AdvancedDataGridView.dll</HintPath>
+    <Reference Include="AdvancedDataGridView, Version=1.1.22225.1, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\DG.AdvancedDataGridView.1.1.22225.1\lib\net40\AdvancedDataGridView.dll</HintPath>
+      <Private>True</Private>
     </Reference>
     <Reference Include="IABUserLogin">
       <HintPath>..\packages\Ext\ABUIGHF\IABUserLogin.dll</HintPath>
@@ -190,6 +191,7 @@
     <None Include="App.Release.Config">
       <DependentUpon>App.Config</DependentUpon>
     </None>
+    <None Include="packages.config" />
     <None Include="Properties\DataSources\AB.Permissions.Manager.Objects.View.VApplications.datasource" />
     <None Include="Properties\DataSources\AB.Permissions.Manager.Objects.View.VModules.datasource" />
     <None Include="Properties\DataSources\AB.Permissions.Manager.Objects.View.VPermissions.datasource" />
