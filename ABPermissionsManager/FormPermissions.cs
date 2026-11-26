@@ -8,7 +8,11 @@
 using AB.Data.Model.Helpers;
 using AB.Permissions.Manager.Objects.View;
 using AB.Permissions.Model;
+#if NETFRAMEWORK
 using AB.Permissions.Model.Entity;
+#else
+using AB.Permissions.Model.Entity.Models;
+#endif
 using AB.UI.GHF;
 using AB.UsersGroups.Model;
 using AB.Utils.UI.Helpers;

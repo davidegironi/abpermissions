@@ -1,4 +1,8 @@
-﻿using AB.Permissions.Model.Entity;
+﻿#if NETFRAMEWORK
+using AB.Permissions.Model.Entity;
+#else
+using AB.Permissions.Model.Entity.Models;
+#endif
 using NUnit.Framework;
 
 namespace AB.Permissions.Model.Test
@@ -20,7 +24,7 @@ namespace AB.Permissions.Model.Test
             modules.applications_id = applications.applications_id;
             modules.modules_name = modules_name;
 
-            Assert.IsTrue(permissionsmodel.Modules.CanAdd(modules));
+            Assert.That(permissionsmodel.Modules.CanAdd(modules), Is.EqualTo(true));
 
             permissionsmodel.Applications.Remove(applications);
         }
@@ -31,7 +35,7 @@ namespace AB.Permissions.Model.Test
             string modules_name = GetRandomString(8);
 
             ugp_modules modules = new ugp_modules();
-            Assert.IsFalse(permissionsmodel.Modules.CanAdd(modules));
+            Assert.That(permissionsmodel.Modules.CanAdd(modules), Is.EqualTo(false));
         }
 
         [Test]
@@ -46,7 +50,7 @@ namespace AB.Permissions.Model.Test
             ugp_modules modules = new ugp_modules();
             modules.applications_id = applications.applications_id;
             modules.modules_name = "test<";
-            Assert.IsFalse(permissionsmodel.Modules.CanAdd(modules));
+            Assert.That(permissionsmodel.Modules.CanAdd(modules), Is.EqualTo(false));
 
             permissionsmodel.Applications.Remove(applications);
         }
@@ -67,7 +71,7 @@ namespace AB.Permissions.Model.Test
 
             permissionsmodel.Modules.Add(modules);
 
-            Assert.IsFalse(permissionsmodel.Modules.CanAdd(modules));
+            Assert.That(permissionsmodel.Modules.CanAdd(modules), Is.EqualTo(false));
 
             permissionsmodel.Modules.Remove(modules);
             permissionsmodel.Applications.Remove(applications);
@@ -96,7 +100,7 @@ namespace AB.Permissions.Model.Test
             permissionsmodel.Modules.Add(modules2);
 
             modules2.modules_name = modules_name;
-            Assert.IsFalse(permissionsmodel.Modules.CanUpdate(modules2));
+            Assert.That(permissionsmodel.Modules.CanUpdate(modules2), Is.EqualTo(false));
             modules2 = permissionsmodel.Modules.FirstOrDefault(r => r.modules_name == modules_name2);
 
             permissionsmodel.Modules.Remove(modules);
@@ -126,11 +130,11 @@ namespace AB.Permissions.Model.Test
 
             permissionsmodel.Permissions.Add(permissions);
 
-            Assert.IsFalse(permissionsmodel.Modules.CanRemove(modules));
+            Assert.That(permissionsmodel.Modules.CanRemove(modules), Is.EqualTo(false));
 
             permissionsmodel.Permissions.Remove(permissions);
 
-            Assert.IsTrue(permissionsmodel.Modules.CanRemove(modules));
+            Assert.That(permissionsmodel.Modules.CanRemove(modules), Is.EqualTo(true));
 
             modules = permissionsmodel.Modules.Find(modules.modules_id);
             permissionsmodel.Modules.Remove(modules);

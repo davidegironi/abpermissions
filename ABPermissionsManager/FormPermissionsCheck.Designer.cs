@@ -1,4 +1,5 @@
 ﻿using AB.Permissions.UI;
+
 namespace AB.Permissions.Manager
 {
     partial class FormPermissionsCheck

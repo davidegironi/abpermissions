@@ -7,13 +7,18 @@
 
 using AB.Permissions.Importer.Objects;
 using AB.Permissions.Model;
-using AB.Permissions.Model.Entity;
 using AB.UsersGroups.Model;
-using AB.UsersGroups.Model.Entity;
 using System;
 using System.IO;
 using System.Linq;
 using System.Xml.Serialization;
+#if NETFRAMEWORK
+using AB.Permissions.Model.Entity;
+using AB.UsersGroups.Model.Entity;
+#else
+using AB.Permissions.Model.Entity.Models;
+using AB.UsersGroups.Model.Entity.Models;
+#endif
 
 namespace AB.Permissions.Importer
 {

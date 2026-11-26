@@ -6,11 +6,16 @@
 #endregion
 
 using AB.Permissions.Model;
-using NDesk.Options;
+using GetOpts.NET;
 using System;
 using System.Configuration;
+#if NETFRAMEWORK
 using System.Data.Entity.Core.EntityClient;
 using System.Data.SqlClient;
+#else
+using Microsoft.Data.SqlClient;
+using System.Data.Entity.Core.EntityClient;
+#endif
 
 namespace AB.Permissions.Importer
 {
@@ -93,22 +98,23 @@ namespace AB.Permissions.Importer
                     sqlConnectionStringBuilderPermissions.Password = databasepassword;
                     sqlConnectionStringBuilderPermissions.UserID = databaseusername;
                 }
+                SetAppSetting(configuration, "permissionsConnectionString", BuildSqlConnectionString(databasehostname, databasenamepermissions, databaseusername, databasepassword));
                 EntityConnectionStringBuilder entityConnectionStringBuilderPermissions = new EntityConnectionStringBuilder();
                 entityConnectionStringBuilderPermissions.Provider = "System.Data.SqlClient";
                 entityConnectionStringBuilderPermissions.ProviderConnectionString = sqlConnectionStringBuilderPermissions.ToString();
-                entityConnectionStringBuilderPermissions.Metadata = @"res://*/Entity.Model_permissions.csdl|res://*/Entity.Model_permissions.ssdl|res://*/Entity.Model_permissions.msl";
+                entityConnectionStringBuilderPermissions.Metadata = @"res://*/Entity.Framework.Model_permissions.csdl|res://*/Entity.Framework.Model_permissions.ssdl|res://*/Entity.Framework.Model_permissions.msl";
                 ConnectionStringSettings connectionStringSettingsPermissions = new ConnectionStringSettings
                 {
-                    Name = "permissionsEntities",
+                    Name = "permissionsContext",
                     ConnectionString = entityConnectionStringBuilderPermissions.ToString(),
                     ProviderName = "System.Data.EntityClient"
                 };
-                ConnectionStringSettings connectionStringPermissions = configuration.ConnectionStrings.ConnectionStrings["permissionsEntities"];
+                ConnectionStringSettings connectionStringPermissions = configuration.ConnectionStrings.ConnectionStrings["permissionsContext"];
                 if (connectionStringPermissions == null)
                     configuration.ConnectionStrings.ConnectionStrings.Add(connectionStringSettingsPermissions);
                 else
                 {
-                    configuration.ConnectionStrings.ConnectionStrings.Remove("permissionsEntities");
+                    configuration.ConnectionStrings.ConnectionStrings.Remove("permissionsContext");
                     configuration.ConnectionStrings.ConnectionStrings.Add(connectionStringSettingsPermissions);
                 }
 
@@ -124,28 +130,30 @@ namespace AB.Permissions.Importer
                     sqlConnectionStringBuilderUsersgroups.Password = databasepassword;
                     sqlConnectionStringBuilderUsersgroups.UserID = databaseusername;
                 }
+                SetAppSetting(configuration, "usersgroupsConnectionString", BuildSqlConnectionString(databasehostname, databasenameusersgroups, databaseusername, databasepassword));
                 EntityConnectionStringBuilder entityConnectionStringBuilderUsersgroups = new EntityConnectionStringBuilder();
                 entityConnectionStringBuilderUsersgroups.Provider = "System.Data.SqlClient";
                 entityConnectionStringBuilderUsersgroups.ProviderConnectionString = sqlConnectionStringBuilderUsersgroups.ToString();
-                entityConnectionStringBuilderUsersgroups.Metadata = @"res://*/Entity.Model_usersgroups.csdl|res://*/Entity.Model_usersgroups.ssdl|res://*/Entity.Model_usersgroups.msl";
+                entityConnectionStringBuilderUsersgroups.Metadata = @"res://*/Entity.Framework.Model_usersgroups.csdl|res://*/Entity.Framework.Model_usersgroups.ssdl|res://*/Entity.Framework.Model_usersgroups.msl";
                 ConnectionStringSettings connectionStringSettingsUsersgroups = new ConnectionStringSettings
                 {
-                    Name = "usersgroupsEntities",
+                    Name = "usersgroupsContext",
                     ConnectionString = entityConnectionStringBuilderUsersgroups.ToString(),
                     ProviderName = "System.Data.EntityClient"
                 };
-                ConnectionStringSettings connectionStringUsersgroups = configuration.ConnectionStrings.ConnectionStrings["usersgroupsEntities"];
+                ConnectionStringSettings connectionStringUsersgroups = configuration.ConnectionStrings.ConnectionStrings["usersgroupsContext"];
                 if (connectionStringUsersgroups == null)
                     configuration.ConnectionStrings.ConnectionStrings.Add(connectionStringSettingsUsersgroups);
                 else
                 {
-                    configuration.ConnectionStrings.ConnectionStrings.Remove("usersgroupsEntities");
+                    configuration.ConnectionStrings.ConnectionStrings.Remove("usersgroupsContext");
                     configuration.ConnectionStrings.ConnectionStrings.Add(connectionStringSettingsUsersgroups);
                 }
 
                 //save configurationfile
                 configuration.Save(ConfigurationSaveMode.Modified);
                 ConfigurationManager.RefreshSection("connectionStrings");
+                ConfigurationManager.RefreshSection("appSettings");
 
                 ABPermissionsModel permissionsmodel = new ABPermissionsModel(true);
                 permissionsmodel.Applications.List();
@@ -157,8 +165,8 @@ namespace AB.Permissions.Importer
                     Console.WriteLine();
 
                 //remove temporary created connection string
-                configuration.ConnectionStrings.ConnectionStrings.Remove("permissionsEntities");
-                configuration.ConnectionStrings.ConnectionStrings.Remove("usersgroupsEntities");
+                configuration.ConnectionStrings.ConnectionStrings.Remove("permissionsContext");
+                configuration.ConnectionStrings.ConnectionStrings.Remove("usersgroupsContext");
                 configuration.Save(ConfigurationSaveMode.Modified);
 
                 Console.WriteLine("Operation completed.");
@@ -166,6 +174,48 @@ namespace AB.Permissions.Importer
                 Console.ReadKey();
 #endif
             }
+        }
+
+        /// <summary>
+        /// Build a SQL connection string from parameters
+        /// </summary>
+        /// <param name="hostname"></param>
+        /// <param name="database"></param>
+        /// <param name="username"></param>
+        /// <param name="password"></param>
+        /// <returns></returns>
+        private static string BuildSqlConnectionString(string hostname, string database, string username, string password)
+        {
+            SqlConnectionStringBuilder builder = new SqlConnectionStringBuilder
+            {
+                DataSource = hostname,
+                InitialCatalog = database,
+                MultipleActiveResultSets = true,
+                TrustServerCertificate = true
+            };
+
+            if (username != "" && password != "")
+            {
+                builder.UserID = username;
+                builder.Password = password;
+            }
+
+            return builder.ToString();
+        }
+
+        /// <summary>
+        /// Set an appsetting in the configuration file
+        /// </summary>
+        /// <param name="configuration"></param>
+        /// <param name="key"></param>
+        /// <param name="value"></param>
+        private static void SetAppSetting(Configuration configuration, string key, string value)
+        {
+            KeyValueConfigurationElement setting = configuration.AppSettings.Settings[key];
+            if (setting == null)
+                configuration.AppSettings.Settings.Add(key, value);
+            else
+                setting.Value = value;
         }
     }
 }

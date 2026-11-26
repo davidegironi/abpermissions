@@ -5,7 +5,7 @@
 // Please refer to LICENSE file for licensing information.
 #endregion
 
-using NDesk.Options;
+using GetOpts.NET;
 using System;
 
 namespace AB.Permissions.Importer

@@ -6,9 +6,13 @@
 #endregion
 
 using AB.Data.Model;
-using AB.Permissions.Model.Entity;
 using System.Linq;
 using System.Text.RegularExpressions;
+#if NETFRAMEWORK
+using AB.Permissions.Model.Entity;
+#else
+using AB.Permissions.Model.Entity.Models;
+#endif
 
 namespace AB.Permissions.Model
 {

@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "ABPermissionsImporter": {
+      "commandName": "Project",
+      "commandLineArgs": "-i=\"192.168.1.59\" -e=\"abs_ugp\" -r=\"abs_ugp\" -u=\"admin\" -p=\"123456\" -s=\"true\" -a=\"true\" -g=\"group1\" -f=\"PermissionsImport.xml\"\r\n"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "ABPermissionsImportBuilder": {
+      "commandName": "Project",
+      "commandLineArgs": "-o=\"PermissionsImport.xml\" -f=\"..\\..\\..\\..\\ABPermissionsImportBuilder.Sample\\bin\\Debug\\net472\\ABPermissionsImportBuilder.Sample.exe\" -c=\"AB.Permissions.Importer.Test.Program\"  -m=\"GetPermissionsSchema\"\r\n"
+    }
+  }
+}

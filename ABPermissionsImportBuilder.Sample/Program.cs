@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using AB.Permissions;
 
 namespace AB.Permissions.Importer.Test
 {

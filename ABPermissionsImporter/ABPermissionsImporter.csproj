@@ -1,100 +1,48 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
-<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
-  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
-    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProjectGuid>{412007AE-0BCF-4F62-BD88-4CDD1D598AD4}</ProjectGuid>
-    <OutputType>Exe</OutputType>
-    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <TargetFrameworks>net472;netcoreapp3.1;net8.0-windows</TargetFrameworks>
     <RootNamespace>AB.Permissions.Importer</RootNamespace>
-    <AssemblyName>ABPermissionsImporter</AssemblyName>
-    <TargetFrameworkVersion>v4.5.2</TargetFrameworkVersion>
-    <FileAlignment>512</FileAlignment>
-    <TargetFrameworkProfile />
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
-    <PlatformTarget>AnyCPU</PlatformTarget>
-    <DebugSymbols>true</DebugSymbols>
-    <DebugType>full</DebugType>
-    <Optimize>false</Optimize>
-    <OutputPath>bin\Debug\</OutputPath>
-    <DefineConstants>DEBUG;TRACE</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-    <Prefer32Bit>false</Prefer32Bit>
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
-    <PlatformTarget>AnyCPU</PlatformTarget>
-    <DebugType>pdbonly</DebugType>
-    <Optimize>true</Optimize>
-    <OutputPath>bin\Release\</OutputPath>
-    <DefineConstants>TRACE</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-    <Prefer32Bit>false</Prefer32Bit>
+    <OutputType>Exe</OutputType>
+    <UseWindowsForms>true</UseWindowsForms>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <ImportWindowsDesktopTargets>true</ImportWindowsDesktopTargets>
+    <Version>1.3.32326.1</Version>
+    <AssemblyVersion>1.3.32326.1</AssemblyVersion>
+    <FileVersion>1.3.32326.1</FileVersion>
+    <Title>Permissions Importer</Title>
+    <Product>Permissions Importer</Product>
+    <Authors>Davide Gironi</Authors>
+    <Company>AvioBrain</Company>
+    <Copyright>Copyright (c) Davide Gironi, 2015</Copyright>
+    <PostBuildEvent>
+      if exist "$(ProjectDir)ABPermissionsImporter.config.Debug.bat" xcopy "$(ProjectDir)ABPermissionsImporter.config.Debug.bat" "$(TargetDir)ABPermissionsImporter.config.bat" /v /y
+    </PostBuildEvent>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="ABDataModel">
-      <HintPath>..\packages\Ext\ABDataModel\ABDataModel.dll</HintPath>
-    </Reference>
-    <Reference Include="ABUsersGroupsModel">
-      <HintPath>..\packages\Ext\ABUsersGroupsModel\ABUsersGroupsModel.dll</HintPath>
-    </Reference>
-    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
-      <HintPath>..\packages\EntityFramework.6.0.2\lib\net45\EntityFramework.dll</HintPath>
-    </Reference>
-    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
-      <HintPath>..\packages\EntityFramework.6.0.2\lib\net45\EntityFramework.SqlServer.dll</HintPath>
-    </Reference>
-    <Reference Include="System" />
+    <PackageReference Include="EntityFramework" Version="6.5.2" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net472'">
     <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System.configuration" />
-    <Reference Include="System.Core" />
-    <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
-    <Reference Include="System.Data" />
-    <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="ABPermissionsImport.cs" />
-    <Compile Include="Libs\NDesk.Options\Options.cs" />
-    <Compile Include="Program.cs" />
-    <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Objects\PermissionsImportXMLApplications.cs" />
-    <Compile Include="Objects\PermissionsImportXMLModules.cs" />
-    <Compile Include="Objects\PermissionsImportXML.cs" />
-    <Compile Include="Objects\PermissionsImportXMLPermissions.cs" />
+    <PackageReference Include="AvioBrain.UsersGroupsModel" Version="1.3.32325.1" />
+    <PackageReference Include="GetOpts.NET" Version="1.3.0" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="ABPermissionsImporter.bat">
+    <ProjectReference Include="..\ABPermissionsModel\ABPermissionsModel.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Update="ABPermissionsImporter.bat">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Include="ABPermissionsImporter.config.bat">
+    <None Update="ABPermissionsImporter.config.bat">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Include="App.config" />
-    <Content Include="PermissionsImport.xml">
+    <None Update="PermissionsImport.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <None Include="packages.config" />
+    </None>
   </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\ABPermissionsModel\ABPermissionsModel.csproj">
-      <Project>{e46694c9-07d9-42b1-9411-dc5ad22876f0}</Project>
-      <Name>ABPermissionsModel</Name>
-    </ProjectReference>
-  </ItemGroup>
-  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
-  <PropertyGroup>
-    <PostBuildEvent>if exist "$(ProjectDir)ABPermissionsImporter.config.Debug.bat" xcopy "$(ProjectDir)ABPermissionsImporter.config.Debug.bat" "$(TargetDir)ABPermissionsImporter.config.bat" /v /y</PostBuildEvent>
-  </PropertyGroup>
-  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
-       Other similar extension points exist, see Microsoft.Common.targets.
-  <Target Name="BeforeBuild">
-  </Target>
-  <Target Name="AfterBuild">
-  </Target>
-  -->
 </Project>

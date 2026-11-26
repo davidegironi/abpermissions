@@ -1,4 +1,10 @@
-﻿namespace AB.Permissions.Manager
+﻿#if NETFRAMEWORK
+using AB.Permissions.Model.Entity;
+#else
+using AB.Permissions.Model.Entity.Models;
+# endif
+
+namespace AB.Permissions.Manager
 {
     partial class FormModules
     {
@@ -98,7 +104,7 @@
             // 
             // ugp_modulesBindingSource
             // 
-            this.ugp_modulesBindingSource.DataSource = typeof(AB.Permissions.Model.Entity.ugp_modules);
+            this.ugp_modulesBindingSource.DataSource = typeof(ugp_modules);
             // 
             // modules_idTextBox
             // 

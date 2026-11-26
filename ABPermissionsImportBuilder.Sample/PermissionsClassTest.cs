@@ -1,6 +1,5 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
-using AB.Permissions;
 
 namespace AB.Permissions.Importer.Test
 {
@@ -9,7 +8,7 @@ namespace AB.Permissions.Importer.Test
         public IList<ABPermissionsClient.PermissionsSchema.Permission> BuildAndGetPermissionsSchema()
         {
             ABPermissionsClient p = new ABPermissionsClient();
-            
+
             p.PermissionsCollector.Add(new ABPermissionsClient.PermissionsSchema.Permission("App1", "Module1", "Permission1", ""));
             p.PermissionsCollector.Add(new ABPermissionsClient.PermissionsSchema.Permission("App1", "Module1", "Permission2", ""));
             p.PermissionsCollector.Add(new ABPermissionsClient.PermissionsSchema.Permission("App1", "Module1", "Permission3", ""));

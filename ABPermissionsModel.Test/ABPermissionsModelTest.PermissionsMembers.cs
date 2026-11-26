@@ -1,8 +1,9 @@
-﻿using System;
-using System.Linq;
-using System.Collections.Generic;
-using NUnit.Framework;
+﻿using NUnit.Framework;
+#if NETFRAMEWORK
 using AB.Permissions.Model.Entity;
+#else
+using AB.Permissions.Model.Entity.Models;
+#endif
 
 namespace AB.Permissions.Model.Test
 {
@@ -33,11 +34,11 @@ namespace AB.Permissions.Model.Test
             permissionsmembers.permissions_id = permissions.permissions_id;
             permissionsmembers.permissionsmembers_allowdeny = 1;
 
-            Assert.IsTrue(permissionsmodel.PermissionsMembers.CanAdd(permissionsmembers));
+            Assert.That(permissionsmodel.PermissionsMembers.CanAdd(permissionsmembers), Is.EqualTo(true));
 
             permissionsmodel.PermissionsMembers.Add(permissionsmembers);
 
-            Assert.IsFalse(permissionsmodel.PermissionsMembers.CanAdd(permissionsmembers));
+            Assert.That(permissionsmodel.PermissionsMembers.CanAdd(permissionsmembers), Is.EqualTo(false));
 
             permissionsmodel.PermissionsMembers.Remove(permissionsmembers);
 
@@ -45,7 +46,7 @@ namespace AB.Permissions.Model.Test
             permissionsmodel.Modules.Remove(modules);
             permissionsmodel.Applications.Remove(applications);
         }
-        
+
         [Test]
         public void PermissionsMembers_CanUpdate1()
         {
@@ -71,7 +72,7 @@ namespace AB.Permissions.Model.Test
             permissionsmembers.permissionsmembers_allowdeny = 1;
             permissionsmodel.PermissionsMembers.Add(permissionsmembers);
 
-            Assert.IsFalse(permissionsmodel.PermissionsMembers.CanUpdate(permissionsmembers));
+            Assert.That(permissionsmodel.PermissionsMembers.CanUpdate(permissionsmembers), Is.EqualTo(false));
 
             permissionsmodel.PermissionsMembers.Remove(permissionsmembers);
 

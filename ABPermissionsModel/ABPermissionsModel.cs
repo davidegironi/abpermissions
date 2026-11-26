@@ -6,8 +6,12 @@
 #endregion
 
 using AB.Data.Model;
-using AB.Permissions.Model.Entity;
 using System;
+#if NETFRAMEWORK
+using AB.Permissions.Model.Entity;
+#else
+using AB.Permissions.Model.Entity.Context;
+#endif
 
 namespace AB.Permissions.Model
 {
@@ -24,7 +28,7 @@ namespace AB.Permissions.Model
         /// </summary>
         public ABPermissionsModel(bool loadExtCalls)
         {
-            Type contextType = typeof(permissionsEntities);
+            Type contextType = typeof(permissionsContext);
             object[] contextParameters = null;
 
             Initialize(loadExtCalls, contextType, contextParameters);

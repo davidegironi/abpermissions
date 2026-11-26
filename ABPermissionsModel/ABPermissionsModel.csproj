@@ -1,150 +1,83 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
-<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
-  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
-    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProjectGuid>{E46694C9-07D9-42B1-9411-DC5AD22876F0}</ProjectGuid>
-    <OutputType>Library</OutputType>
-    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <TargetFrameworks>net472;netcoreapp3.1;net8.0</TargetFrameworks>
+    <NoWarn>$(NoWarn);CS8981</NoWarn>
+    <LangVersion>8.0</LangVersion>
     <RootNamespace>AB.Permissions.Model</RootNamespace>
-    <AssemblyName>ABPermissionsModel</AssemblyName>
-    <TargetFrameworkVersion>v4.5.2</TargetFrameworkVersion>
-    <FileAlignment>512</FileAlignment>
-    <TargetFrameworkProfile />
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
-    <DebugSymbols>true</DebugSymbols>
-    <DebugType>full</DebugType>
-    <Optimize>false</Optimize>
-    <OutputPath>bin\Debug\</OutputPath>
-    <DefineConstants>DEBUG;TRACE</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-    <Prefer32Bit>false</Prefer32Bit>
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
-    <DebugType>pdbonly</DebugType>
-    <Optimize>true</Optimize>
-    <OutputPath>bin\Release\</OutputPath>
-    <DefineConstants>TRACE</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-    <Prefer32Bit>false</Prefer32Bit>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <Version>1.3.32326.1</Version>
+    <AssemblyVersion>1.3.32326.1</AssemblyVersion>
+    <FileVersion>1.3.32326.1</FileVersion>
+    <PackageVersion>1.3.32326.1</PackageVersion>
+    <AssemblyTitle>ABPermissionsModel</AssemblyTitle>
+    <Title>Permissions model</Title>
+    <Product>Permissions model</Product>
+    <Description>Permissions data model</Description>
+    <Authors>Davide Gironi</Authors>
+    <Company>AvioBrain</Company>
+    <Copyright>Copyright (c) Davide Gironi, 2015</Copyright>
+    <RepositoryUrl>https://github.com/davidegironi/abpermissions</RepositoryUrl>
+    <PackageId>AvioBrain.PermissionsModel</PackageId>
+    <PackageTags>datamodel, permissions</PackageTags>
+    <PackageProjectUrl>https://github.com/davidegironi/abpermissions</PackageProjectUrl>
+    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+    <PackageIcon>ico_pergui.png</PackageIcon>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <RepositoryType>git</RepositoryType>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="ABDataModel">
-      <HintPath>..\packages\Ext\ABDataModel\ABDataModel.dll</HintPath>
-    </Reference>
-    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
-      <HintPath>..\packages\EntityFramework.6.0.2\lib\net45\EntityFramework.dll</HintPath>
-    </Reference>
-    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
-      <HintPath>..\packages\EntityFramework.6.0.2\lib\net45\EntityFramework.SqlServer.dll</HintPath>
-    </Reference>
-    <Reference Include="System" />
-    <Reference Include="System.ComponentModel.DataAnnotations" />
-    <Reference Include="System.Core" />
-    <Reference Include="System.Runtime.Serialization" />
-    <Reference Include="System.Security" />
-    <Reference Include="System.Xml.Linq" />
-    <Reference Include="System.Data.DataSetExtensions" />
-    <Reference Include="Microsoft.CSharp" />
-    <Reference Include="System.Data" />
-    <Reference Include="System.Xml" />
-  </ItemGroup>
-  <ItemGroup>
-    <Compile Include="ABPermissionsModel.cs" />
-    <Compile Include="Entity\Model_permissions.Context.cs">
-      <AutoGen>True</AutoGen>
+    <Compile Include="..\ABPermissionsModelEFFramework\Model_permissions.Designer.cs">
       <DesignTime>True</DesignTime>
-      <DependentUpon>Model_permissions.Context.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Entity\Model_permissions.cs">
       <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>Model_permissions.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Entity\Model_permissions.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
       <DependentUpon>Model_permissions.edmx</DependentUpon>
     </Compile>
-    <Compile Include="Entity\ugp_applications.cs">
-      <DependentUpon>Model_permissions.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Entity\ugp_modules.cs">
-      <DependentUpon>Model_permissions.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Entity\ugp_permissions.cs">
-      <DependentUpon>Model_permissions.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Entity\ugp_permissionsmembers.cs">
-      <DependentUpon>Model_permissions.tt</DependentUpon>
-    </Compile>
-    <Compile Include="FixEfProviderServicesProblem.cs" />
-    <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Repositories\ApplicationsRepository.cs" />
-    <Compile Include="Repositories\PermissionsRepository.cs" />
-    <Compile Include="Repositories\ModulesRepository.cs" />
-    <Compile Include="Repositories\PermissionsMembersRepository.cs" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="App.config" />
-    <EntityDeploy Include="Entity\Model_permissions.edmx">
+    <None Include="..\License\LICENSE">
+      <Pack>True</Pack>
+      <PackagePath>
+      </PackagePath>
+    </None>
+    <None Include="..\README.md" Link="README.md">
+      <Pack>True</Pack>
+      <PackagePath>
+      </PackagePath>
+    </None>
+    <None Include="Resources\Images\ico_pergui.png">
+      <Pack>True</Pack>
+      <PackagePath>
+      </PackagePath>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="AvioBrain.DataModel" Version="1.2.32305.1" />
+    <PackageReference Include="AvioBrain.LinqDataModel" Version="1.2.32305.1" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net472'">
+    <PackageReference Include="EntityFramework" Version="6.5.2" />
+    <Compile Include="..\ABPermissionsModelEFFramework\Model_permissions.Context.cs" Link="Entity\Framework\Model_permissions.Context.cs" />
+    <Compile Include="..\ABPermissionsModelEFFramework\ugp_applications.cs" Link="Entity\Framework\ugp_applications.cs" />
+    <Compile Include="..\ABPermissionsModelEFFramework\ugp_modules.cs" Link="Entity\Framework\upg_modules.cs" />
+    <Compile Include="..\ABPermissionsModelEFFramework\ugp_permissions.cs" Link="Entity\Framework\ugp_permissions.cs" />
+    <Compile Include="..\ABPermissionsModelEFFramework\ugp_permissionsmembers.cs" Link="Entity\Framework\ugp_permissionsmembers.cs" />
+    <EntityDeploy Include="..\ABPermissionsModelEFFramework\Model_permissions.edmx" Link="Entity\Framework\Model_permissions.edmx">
       <Generator>EntityModelCodeGenerator</Generator>
       <LastGenOutput>Model_permissions.Designer.cs</LastGenOutput>
+      <EmbedInOutputAssembly>true</EmbedInOutputAssembly>
     </EntityDeploy>
-    <None Include="App.Debug.config">
-      <DependentUpon>App.config</DependentUpon>
-    </None>
-    <None Include="App.Release.config">
-      <DependentUpon>App.config</DependentUpon>
-    </None>
-    <None Include="Entity\Model_permissions.Context.tt">
-      <Generator>TextTemplatingFileGenerator</Generator>
-      <DependentUpon>Model_permissions.edmx</DependentUpon>
-      <LastGenOutput>Model_permissions.Context.cs</LastGenOutput>
-    </None>
-    <None Include="Entity\Model_permissions.edmx.diagram">
-      <DependentUpon>Model_permissions.edmx</DependentUpon>
-    </None>
-    <None Include="Entity\Model_permissions.tt">
-      <Generator>TextTemplatingFileGenerator</Generator>
-      <DependentUpon>Model_permissions.edmx</DependentUpon>
-      <LastGenOutput>Model_permissions.cs</LastGenOutput>
-    </None>
-    <None Include="packages.config" />
+    <None Include="..\ABPermissionsModelEFFramework\Model_permissions.edmx.diagram" Link="Entity\Framework\Model_permissions.edmx.diagram" />
+    <None Include="..\ABPermissionsModelEFFramework\Model_permissions.Context.tt" Link="Entity\Framework\Model_permissions.Context.tt" />
+    <None Include="..\ABPermissionsModelEFFramework\Model_permissions.tt" Link="Entity\Framework\Model_permissions.tt" />
   </ItemGroup>
-  <ItemGroup>
-    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  <ItemGroup Condition="'$(TargetFramework)' == 'netcoreapp3.1'">
+    <PackageReference Include="System.Configuration.ConfigurationManager" Version="6.0.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="5.0.0" />
+    <Compile Include="..\ABPermissionsModelEFCore\Entity\**\*.cs" Link="Entity\Core\%(RecursiveDir)%(Filename)%(Extension)" />
   </ItemGroup>
-  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
-  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
-       Other similar extension points exist, see Microsoft.Common.targets.
-  <Target Name="BeforeBuild">
-  </Target>
-  <Target Name="AfterBuild">
-  </Target>
-  -->
-  <UsingTask TaskName="TransformXml" AssemblyFile="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\Web\Microsoft.Web.Publishing.Tasks.dll" />
-  <Target Name="AfterCompile" Condition="Exists('App.$(Configuration).config')">
-    <!--Generate transformed app config in the intermediate directory-->
-    <TransformXml Source="App.config" Destination="$(IntermediateOutputPath)$(TargetFileName).config" Transform="App.$(Configuration).config" />
-    <!--Force build process to use the transformed configuration file from now on.-->
-    <ItemGroup>
-      <AppConfigWithTargetPath Remove="App.config" />
-      <AppConfigWithTargetPath Include="$(IntermediateOutputPath)$(TargetFileName).config">
-        <TargetPath>$(TargetFileName).config</TargetPath>
-      </AppConfigWithTargetPath>
-    </ItemGroup>
-  </Target>
-  <!--Override After Publish to support ClickOnce AfterPublish. Target replaces the untransformed config file copied to the deployment directory with the transformed one.-->
-  <Target Name="AfterPublish">
-    <PropertyGroup>
-      <DeployedConfig>$(_DeploymentApplicationDir)$(TargetName)$(TargetExt).config$(_DeploymentFileMappingExtension)</DeployedConfig>
-    </PropertyGroup>
-    <!--Publish copies the untransformed App.config to deployment directory so overwrite it-->
-    <Copy Condition="Exists('$(DeployedConfig)')" SourceFiles="$(IntermediateOutputPath)$(TargetFileName).config" DestinationFiles="$(DeployedConfig)" />
-  </Target>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net8.0'">
+    <PackageReference Include="System.Configuration.ConfigurationManager" Version="8.0.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.32" />
+    <Compile Include="..\ABPermissionsModelEFCore\Entity\**\*.cs" Link="Entity\Core\%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
 </Project>

@@ -1,4 +1,10 @@
-﻿namespace AB.Permissions.Manager
+﻿#if NETFRAMEWORK
+using AB.Permissions.Model.Entity;
+#else
+using AB.Permissions.Model.Entity.Models;
+# endif
+
+namespace AB.Permissions.Manager
 {
     partial class FormPermissions
     {
@@ -240,7 +246,7 @@
             // 
             // ugp_permissionsBindingSource
             // 
-            this.ugp_permissionsBindingSource.DataSource = typeof(AB.Permissions.Model.Entity.ugp_permissions);
+            this.ugp_permissionsBindingSource.DataSource = typeof(ugp_permissions);
             // 
             // permissions_nameTextBox
             // 
@@ -481,7 +487,7 @@
             // 
             // ugp_permissionsmembersBindingSource
             // 
-            this.ugp_permissionsmembersBindingSource.DataSource = typeof(AB.Permissions.Model.Entity.ugp_permissionsmembers);
+            this.ugp_permissionsmembersBindingSource.DataSource = typeof(ugp_permissionsmembers);
             // 
             // permissionsmembers_notesTextBox
             // 
