@@ -9,7 +9,6 @@ using AB.Permissions.Importer.Objects;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
-using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Reflection;
@@ -70,20 +69,14 @@ namespace AB.Permissions.Importer
                     {
                         string assemblyFolder = Path.GetDirectoryName(Path.GetFullPath(assemblyPath));
                         string shortName = xdependentAssembly["assemblyIdentity"].Attributes["name"].Value;
-                        string publicKeyToken = xdependentAssembly["assemblyIdentity"].Attributes["publicKeyToken"].Value;
-                        string targetVersion = xdependentAssembly["bindingRedirect"].Attributes["newVersion"].Value;
                         ResolveEventHandler handler = null;
                         handler = (sender, args) =>
                         {
                             AssemblyName requestedAssembly = new AssemblyName(args.Name);
                             if (requestedAssembly.Name != shortName)
                                 return null;
-                            requestedAssembly.CodeBase = assemblyFolder + "\\" + shortName + ".dll";
-                            requestedAssembly.Version = new Version(targetVersion);
-                            requestedAssembly.SetPublicKeyToken(new AssemblyName("x, PublicKeyToken=" + publicKeyToken).GetPublicKeyToken());
-                            requestedAssembly.CultureInfo = CultureInfo.InvariantCulture;
                             AppDomain.CurrentDomain.AssemblyResolve -= handler;
-                            return Assembly.Load(requestedAssembly);
+                            return Assembly.LoadFrom(Path.Combine(assemblyFolder, shortName + ".dll"));
                         };
                         AppDomain.CurrentDomain.AssemblyResolve += handler;
                     }

@@ -5,10 +5,10 @@
     <UseWindowsForms>true</UseWindowsForms>
     <RootNamespace>AB.Permissions.UI</RootNamespace>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
-    <Version>1.3.32326.1</Version>
-    <AssemblyVersion>1.3.32326.1</AssemblyVersion>
-    <FileVersion>1.3.32326.1</FileVersion>
-    <PackageVersion>1.3.32326.1</PackageVersion>
+    <Version>1.3.32414.1</Version>
+    <AssemblyVersion>1.3.32414.1</AssemblyVersion>
+    <FileVersion>1.3.32414.1</FileVersion>
+    <PackageVersion>1.3.32414.1</PackageVersion>
     <AssemblyTitle>ABPermissionsUI</AssemblyTitle>
     <Title>Permissions UI helper</Title>
     <Product>Permissions UI helper</Product>
