@@ -1,7 +1,7 @@
 About
 ===
 
-**ABPermissions** module helps manage applications permissions on .NET.
+**ABPermissions** provides tools to define, import, and manage application permissions.
 
 ## Development
 
