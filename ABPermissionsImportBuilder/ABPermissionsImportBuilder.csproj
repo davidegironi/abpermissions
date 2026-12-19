@@ -30,7 +30,7 @@
     <Compile Include="..\ABPermissionsImporter\Objects\PermissionsImportXMLPermissions.cs" Link="Objects\PermissionsImportXMLPermissions.cs" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="AvioBrain.PermissionsClient" Version="1.3.32417.1" />
+    <PackageReference Include="AvioBrain.PermissionsClient" Version="1.3.32418.1" />
     <PackageReference Include="GetOpts.NET" Version="1.3.0" />
   </ItemGroup>
   <ItemGroup>

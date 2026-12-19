@@ -20,7 +20,7 @@
     <PackageTags>datamodel, permissions</PackageTags>
     <PackageProjectUrl>https://github.com/davidegironi/abpermissions</PackageProjectUrl>
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
-    <PackageIcon>ico_pergui.png</PackageIcon>
+    <PackageIcon>ico_perlib.png</PackageIcon>
     <PackageLicenseFile>LICENSE</PackageLicenseFile>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <RepositoryType>git</RepositoryType>
@@ -43,15 +43,15 @@
       <PackagePath>
       </PackagePath>
     </None>
-    <None Include="Resources\Images\ico_pergui.png">
+    <None Include="Resources\Images\ico_perlib.png">
       <Pack>True</Pack>
       <PackagePath>
       </PackagePath>
     </None>
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="AvioBrain.DataModel" Version="1.2.32417.1" />
-    <PackageReference Include="AvioBrain.LinqDataModel" Version="1.2.32417.1" />
+    <PackageReference Include="AvioBrain.DataModel" Version="1.2.32418.1" />
+    <PackageReference Include="AvioBrain.LinqDataModel" Version="1.2.32418.1" />
   </ItemGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'net472'">
     <Reference Include="System.Configuration" />
