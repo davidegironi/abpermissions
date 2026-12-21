@@ -127,42 +127,42 @@ namespace AB.Permissions.Manager
 
         private object GetDataSourceEdit_tabHome()
         {
-            return ABUIGHFData.LoadEntityFromCurrentBindingSource<ugp_applications, ABPermissionsModel>(permissionsmodel.Applications, vApplicationsBindingSource, new string[] { "applications_id" });
+            return ABUIGHFDatax.LoadEntityFromCurrentBindingSource<ugp_applications, ABPermissionsModel>(permissionsmodel.Applications, vApplicationsBindingSource, new string[] { "applications_id" });
         }
 
         private void AfterSaveAction_tabHome(object item)
         {
-            ABUIGHFData.SetBindingSourcePosition<ugp_applications, ABPermissionsModel>(permissionsmodel.Applications, item, vApplicationsBindingSource);
+            ABUIGHFDatax.SetBindingSourcePosition<ugp_applications, ABPermissionsModel>(permissionsmodel.Applications, item, vApplicationsBindingSource);
         }
 
         private Nullable<ConcurrencyHelperRecord> GetConcurrencyHelperRecord_tabHome(object item)
         {
-            return ABUIGHFData.GetConcurrencyHelperRecord<ugp_applications, ABPermissionsModel>(permissionsmodel.Applications, item);
+            return ABUIGHFDatax.GetConcurrencyHelperRecord<ugp_applications, ABPermissionsModel>(permissionsmodel.Applications, item);
         }
 
         private IDictionary<string, object> GetDataSourceEditValues_tabHome()
         {
-            return ABUIGHFData.LoadPropertyValuesFromCurrentBindingSource<ugp_applications, ABPermissionsModel>(permissionsmodel.Applications, vApplicationsBindingSource, new string[] { "applications_id" });
+            return ABUIGHFDatax.LoadPropertyValuesFromCurrentBindingSource<ugp_applications, ABPermissionsModel>(permissionsmodel.Applications, vApplicationsBindingSource, new string[] { "applications_id" });
         }
 
         private bool AreDataSourceEditValuesChanged_tabHome(object item, IDictionary<string, object> values)
         {
-            return ABUIGHFData.ArePropertyValuesChanged<ugp_applications, ABPermissionsModel>(permissionsmodel.Applications, item, values);
+            return ABUIGHFDatax.ArePropertyValuesChanged<ugp_applications, ABPermissionsModel>(permissionsmodel.Applications, item, values);
         }
 
         private void Add_tabHome(object item)
         {
-            ABUIGHFData.Add<ugp_applications, ABPermissionsModel>(permissionsmodel.Applications, item);
+            ABUIGHFDatax.Add<ugp_applications, ABPermissionsModel>(permissionsmodel.Applications, item);
         }
 
         private void Update_tabHome(object item)
         {
-            ABUIGHFData.Update<ugp_applications, ABPermissionsModel>(permissionsmodel.Applications, item);
+            ABUIGHFDatax.Update<ugp_applications, ABPermissionsModel>(permissionsmodel.Applications, item);
         }
 
         private void Remove_tabHome(object item)
         {
-            ABUIGHFData.Remove<ugp_applications, ABPermissionsModel>(permissionsmodel.Applications, item);
+            ABUIGHFDatax.Remove<ugp_applications, ABPermissionsModel>(permissionsmodel.Applications, item);
         }
 
         #endregion

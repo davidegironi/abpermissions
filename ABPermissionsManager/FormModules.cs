@@ -151,27 +151,27 @@ namespace AB.Permissions.Manager
 
         private object GetDataSourceEdit_tabHome()
         {
-            return ABUIGHFData.LoadEntityFromCurrentBindingSource<ugp_modules, ABPermissionsModel>(permissionsmodel.Modules, vModulesBindingSource, new string[] { "modules_id" });
+            return ABUIGHFDatax.LoadEntityFromCurrentBindingSource<ugp_modules, ABPermissionsModel>(permissionsmodel.Modules, vModulesBindingSource, new string[] { "modules_id" });
         }
 
         private void AfterSaveAction_tabHome(object item)
         {
-            ABUIGHFData.SetBindingSourcePosition<ugp_modules, ABPermissionsModel>(permissionsmodel.Modules, item, vModulesBindingSource);
+            ABUIGHFDatax.SetBindingSourcePosition<ugp_modules, ABPermissionsModel>(permissionsmodel.Modules, item, vModulesBindingSource);
         }
 
         private Nullable<ConcurrencyHelperRecord> GetConcurrencyHelperRecord_tabHome(object item)
         {
-            return ABUIGHFData.GetConcurrencyHelperRecord<ugp_modules, ABPermissionsModel>(permissionsmodel.Modules, item);
+            return ABUIGHFDatax.GetConcurrencyHelperRecord<ugp_modules, ABPermissionsModel>(permissionsmodel.Modules, item);
         }
 
         private IDictionary<string, object> GetDataSourceEditValues_tabHome()
         {
-            return ABUIGHFData.LoadPropertyValuesFromCurrentBindingSource<ugp_modules, ABPermissionsModel>(permissionsmodel.Modules, vModulesBindingSource, new string[] { "modules_id" });
+            return ABUIGHFDatax.LoadPropertyValuesFromCurrentBindingSource<ugp_modules, ABPermissionsModel>(permissionsmodel.Modules, vModulesBindingSource, new string[] { "modules_id" });
         }
 
         private bool AreDataSourceEditValuesChanged_tabHome(object item, IDictionary<string, object> values)
         {
-            return ABUIGHFData.ArePropertyValuesChanged<ugp_modules, ABPermissionsModel>(permissionsmodel.Modules, item, values);
+            return ABUIGHFDatax.ArePropertyValuesChanged<ugp_modules, ABPermissionsModel>(permissionsmodel.Modules, item, values);
         }
 
         private void button_tabHome_new_Click(object sender, EventArgs e)
@@ -190,17 +190,17 @@ namespace AB.Permissions.Manager
 
         private void Add_tabHome(object item)
         {
-            ABUIGHFData.Add<ugp_modules, ABPermissionsModel>(permissionsmodel.Modules, item);
+            ABUIGHFDatax.Add<ugp_modules, ABPermissionsModel>(permissionsmodel.Modules, item);
         }
 
         private void Update_tabHome(object item)
         {
-            ABUIGHFData.Update<ugp_modules, ABPermissionsModel>(permissionsmodel.Modules, item);
+            ABUIGHFDatax.Update<ugp_modules, ABPermissionsModel>(permissionsmodel.Modules, item);
         }
 
         private void Remove_tabHome(object item)
         {
-            ABUIGHFData.Remove<ugp_modules, ABPermissionsModel>(permissionsmodel.Modules, item);
+            ABUIGHFDatax.Remove<ugp_modules, ABPermissionsModel>(permissionsmodel.Modules, item);
         }
 
         #endregion

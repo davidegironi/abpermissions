@@ -231,27 +231,27 @@ namespace AB.Permissions.Manager
 
         private object GetDataSourceEdit_tabHome()
         {
-            return ABUIGHFData.LoadEntityFromCurrentBindingSource<ugp_permissions, ABPermissionsModel>(permissionsmodel.Permissions, vPermissionsBindingSource, new string[] { "permissions_id" });
+            return ABUIGHFDatax.LoadEntityFromCurrentBindingSource<ugp_permissions, ABPermissionsModel>(permissionsmodel.Permissions, vPermissionsBindingSource, new string[] { "permissions_id" });
         }
 
         private void AfterSaveAction_tabHome(object item)
         {
-            ABUIGHFData.SetBindingSourcePosition<ugp_permissions, ABPermissionsModel>(permissionsmodel.Permissions, item, vPermissionsBindingSource);
+            ABUIGHFDatax.SetBindingSourcePosition<ugp_permissions, ABPermissionsModel>(permissionsmodel.Permissions, item, vPermissionsBindingSource);
         }
 
         private Nullable<ConcurrencyHelperRecord> GetConcurrencyHelperRecord_tabHome(object item)
         {
-            return ABUIGHFData.GetConcurrencyHelperRecord<ugp_permissions, ABPermissionsModel>(permissionsmodel.Permissions, item);
+            return ABUIGHFDatax.GetConcurrencyHelperRecord<ugp_permissions, ABPermissionsModel>(permissionsmodel.Permissions, item);
         }
 
         private IDictionary<string, object> GetDataSourceEditValues_tabHome()
         {
-            return ABUIGHFData.LoadPropertyValuesFromCurrentBindingSource<ugp_permissions, ABPermissionsModel>(permissionsmodel.Permissions, vPermissionsBindingSource, new string[] { "permissions_id" });
+            return ABUIGHFDatax.LoadPropertyValuesFromCurrentBindingSource<ugp_permissions, ABPermissionsModel>(permissionsmodel.Permissions, vPermissionsBindingSource, new string[] { "permissions_id" });
         }
 
         private bool AreDataSourceEditValuesChanged_tabHome(object item, IDictionary<string, object> values)
         {
-            return ABUIGHFData.ArePropertyValuesChanged<ugp_permissions, ABPermissionsModel>(permissionsmodel.Permissions, item, values);
+            return ABUIGHFDatax.ArePropertyValuesChanged<ugp_permissions, ABPermissionsModel>(permissionsmodel.Permissions, item, values);
         }
 
         private void button_tabHome_new_Click(object sender, EventArgs e)
@@ -270,17 +270,17 @@ namespace AB.Permissions.Manager
 
         private void Add_tabHome(object item)
         {
-            ABUIGHFData.Add<ugp_permissions, ABPermissionsModel>(permissionsmodel.Permissions, item);
+            ABUIGHFDatax.Add<ugp_permissions, ABPermissionsModel>(permissionsmodel.Permissions, item);
         }
 
         private void Update_tabHome(object item)
         {
-            ABUIGHFData.Update<ugp_permissions, ABPermissionsModel>(permissionsmodel.Permissions, item);
+            ABUIGHFDatax.Update<ugp_permissions, ABPermissionsModel>(permissionsmodel.Permissions, item);
         }
 
         private void Remove_tabHome(object item)
         {
-            ABUIGHFData.Remove<ugp_permissions, ABPermissionsModel>(permissionsmodel.Permissions, item);
+            ABUIGHFDatax.Remove<ugp_permissions, ABPermissionsModel>(permissionsmodel.Permissions, item);
         }
 
         #endregion
@@ -329,7 +329,7 @@ namespace AB.Permissions.Manager
 
         private object GetDataSourceEdit_tabMembers()
         {
-            object ret = ABUIGHFData.LoadEntityFromCurrentBindingSource<ugp_permissionsmembers, ABPermissionsModel>(permissionsmodel.PermissionsMembers, vPermissionsmembersBindingSource, new string[] { "permissionsmembers_id" });
+            object ret = ABUIGHFDatax.LoadEntityFromCurrentBindingSource<ugp_permissionsmembers, ABPermissionsModel>(permissionsmodel.PermissionsMembers, vPermissionsmembersBindingSource, new string[] { "permissionsmembers_id" });
 
             radioButton_tabMembers_all.Checked = true;
             comboBox_tabMembers_groups.SelectedIndex = -1;
@@ -358,7 +358,7 @@ namespace AB.Permissions.Manager
 
         private void AfterSaveAction_tabMembers(object item)
         {
-            ABUIGHFData.SetBindingSourcePosition<ugp_permissionsmembers, ABPermissionsModel>(permissionsmodel.PermissionsMembers, item, vPermissionsmembersBindingSource);
+            ABUIGHFDatax.SetBindingSourcePosition<ugp_permissionsmembers, ABPermissionsModel>(permissionsmodel.PermissionsMembers, item, vPermissionsmembersBindingSource);
         }
 
         private void button_tabMembers_new_Click(object sender, EventArgs e)
@@ -400,12 +400,12 @@ namespace AB.Permissions.Manager
             else if (radioButton_tabMembers_deny.Checked)
                 ((ugp_permissionsmembers)item).permissionsmembers_allowdeny = 0;
 
-            ABUIGHFData.Add<ugp_permissionsmembers, ABPermissionsModel>(permissionsmodel.PermissionsMembers, item);
+            ABUIGHFDatax.Add<ugp_permissionsmembers, ABPermissionsModel>(permissionsmodel.PermissionsMembers, item);
         }
 
         private void Remove_tabMembers(object item)
         {
-            ABUIGHFData.Remove<ugp_permissionsmembers, ABPermissionsModel>(permissionsmodel.PermissionsMembers, item);
+            ABUIGHFDatax.Remove<ugp_permissionsmembers, ABPermissionsModel>(permissionsmodel.PermissionsMembers, item);
         }
 
         private void radioButton_tabMembers_users_CheckedChanged(object sender, EventArgs e)
